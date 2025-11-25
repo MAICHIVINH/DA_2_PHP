@@ -1,0 +1,226 @@
+<?php
+// app/controllers/UserController.php
+namespace App\Controllers;
+
+use App\Core\Auth;
+use App\Models\User;
+
+class UserController
+{
+    public function index()
+    {
+        Auth::requireRole(['admin']);
+
+        $search = trim($_GET['search'] ?? '');
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $perPage = 3;
+
+        $total = User::count($search);
+        $pagination = \App\Core\Pagination::create($total, $perPage, $page);
+        $users = User::paginate($search, $page, $perPage);
+
+        view('users/index', [
+            'users' => $users,
+            'pagination' => $pagination,
+            'search' => $search
+        ]);
+    }
+
+    public function create()
+    {
+        Auth::requireRole(['admin']);
+        view('users/create');
+    }
+
+    public function store()
+    {
+        Auth::requireRole(['admin']);
+        $full_name = trim($_POST['full_name'] ?? '');
+        $username  = trim($_POST['username'] ?? '');
+        $email     = trim($_POST['email'] ?? '');
+        $password  = $_POST['password'] ?? '';
+        $role      = $_POST['role'] ?? 'student';
+
+        // Kiểm tra dữ liệu
+        if (!$full_name || !$username || !$email || !$password || !$role) {
+            $_SESSION['error'] = 'Vui lòng nhập đầy đủ thông tin!';
+            redirect('/users/create');
+        }
+
+        // Mã hóa mật khẩu
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        // Lưu vào database
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $stmt = $db->prepare("INSERT INTO users (full_name, username, email, password_hash, role, is_active, created_at) VALUES (?, ?, ?, ?, ?, 1, NOW())");
+        try {
+            $stmt->execute([$full_name, $username, $email, $password_hash, $role]);
+            $_SESSION['success'] = 'Tạo người dùng thành công!';
+            redirect('/users');
+        } catch (\PDOException $e) {
+            $_SESSION['error'] = 'Lỗi khi lưu người dùng: ' . $e->getMessage();
+            redirect('/users/create');
+        }
+    }
+
+    public function edit()
+    {
+        Auth::requireRole(['admin']);
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            $_SESSION['error'] = 'Thiếu ID người dùng!';
+            redirect('/users');
+        }
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
+        $stmt->execute([$id]);
+        $user = $stmt->fetch();
+        if (!$user) {
+            $_SESSION['error'] = 'Không tìm thấy người dùng!';
+            redirect('/users');
+        }
+        view('users/edit', ['user' => $user]);
+    }
+
+    public function update()
+    {
+        Auth::requireRole(['admin']);
+        $id = $_POST['id'] ?? null;
+        $full_name = trim($_POST['full_name'] ?? '');
+        $username = trim($_POST['username'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $role = $_POST['role'] ?? 'student';
+        $is_active = isset($_POST['is_active']) ? 1 : 0;
+
+        if (!$id || !$full_name || !$username || !$email || !$role) {
+            $_SESSION['error'] = 'Vui lòng nhập đầy đủ thông tin!';
+            redirect('/users/edit?id=' . $id);
+        }
+
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $stmt = $db->prepare("UPDATE users SET full_name = ?, username = ?, email = ?, role = ?, is_active = ? WHERE id = ?");
+        try {
+            $stmt->execute([$full_name, $username, $email, $role, $is_active, $id]);
+            $_SESSION['success'] = 'Cập nhật người dùng thành công!';
+            redirect('/users');
+        } catch (\PDOException $e) {
+            $_SESSION['error'] = 'Lỗi khi cập nhật: ' . $e->getMessage();
+            redirect('/users/edit?id=' . $id);
+        }
+    }
+
+    public function delete()
+    {
+        Auth::requireRole(['admin']);
+
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            $_SESSION['error'] = 'Thiếu ID người dùng!';
+            redirect('/users');
+        }
+
+        // Không cho xóa chính mình
+        if ($id == $_SESSION['user_id']) {
+            $_SESSION['error'] = 'Bạn không thể tự xóa chính mình!';
+            redirect('/users');
+        }
+
+        // Không cho xóa nếu chỉ còn 1 admin
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT COUNT(*) FROM users WHERE role = 'admin' AND is_active = 1");
+        $stmt->execute();
+        $adminCount = $stmt->fetchColumn();
+
+        $stmt = $db->prepare("SELECT role FROM users WHERE id = ?");
+        $stmt->execute([$id]);
+        $user = $stmt->fetch();
+
+        if ($user && $user['role'] === 'admin' && $adminCount <= 1) {
+            $_SESSION['error'] = 'Không thể xóa! Phải có ít nhất 1 Admin hoạt động!';
+            redirect('/users');
+        }
+
+        $stmt = $db->prepare("UPDATE users SET is_active = 0 WHERE id = ?");
+        $stmt->execute([$id]);
+
+        $_SESSION['success'] = 'Đã khóa tài khoản người dùng!';
+        redirect('/users');
+    }
+
+    public function lock()
+    {
+        Auth::requireRole(['admin']);
+        $id = $_GET['id'] ?? null;
+        if (!$id || $id == $_SESSION['user_id']) {
+            $_SESSION['error'] = 'Không thể khóa tài khoản này!';
+            redirect('/users');
+        }
+
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $stmt = $db->prepare("UPDATE users SET is_active = 0 WHERE id = ?");
+        $stmt->execute([$id]);
+
+        $_SESSION['success'] = 'Đã khóa tài khoản thành công!';
+        redirect('/users');
+    }
+
+    public function destroy()
+    {
+        Auth::requireRole(['admin']);
+        $id = $_GET['id'] ?? null;
+        if (!$id || $id == $_SESSION['user_id']) {
+            $_SESSION['error'] = 'Không thể xóa tài khoản này!';
+            redirect('/users');
+        }
+
+        $db = \App\Core\Database::getInstance()->getConnection();
+
+        try {
+            $db->beginTransaction();
+
+            $stmt = $db->prepare("SELECT COUNT(*) FROM users WHERE role = 'admin' AND is_active = 1 AND id != ?");
+            $stmt->execute([$id]);
+            if ($stmt->fetchColumn() == 0) {
+                $_SESSION['error'] = 'Không thể xóa! Phải giữ lại ít nhất 1 Admin!';
+                redirect('/users');
+            }
+
+            $stmt = $db->prepare("SELECT COUNT(*) FROM incidents WHERE technician_id = ?");
+            $stmt->execute([$id]);
+            $incidentCount = $stmt->fetchColumn();
+
+            $stmt = $db->prepare("SELECT COUNT(*) FROM maintenances WHERE technician_id = ?");
+            $stmt->execute([$id]);
+            $maintenanceCount = $stmt->fetchColumn();
+
+            $stmt = $db->prepare("SELECT COUNT(*) FROM bookings WHERE user_id = ?");
+            $stmt->execute([$id]);
+            $bookingCount = $stmt->fetchColumn();
+
+            if ($incidentCount > 0 || $maintenanceCount > 0 || $bookingCount > 0) {
+                $stmt = $db->prepare("UPDATE users SET is_active = 0 WHERE id = ?");
+                $stmt->execute([$id]);
+
+                $db->commit();
+
+                $msg = "Không thể xóa vĩnh viễn vì người dùng có dữ liệu liên quan!";
+                $msg .= " Đã khóa tài khoản thay thế.";
+
+                $_SESSION['warning'] = $msg;
+                redirect('/users');
+            }
+
+            $stmt = $db->prepare("DELETE FROM users WHERE id = ?");
+            $stmt->execute([$id]);
+
+            $db->commit();
+
+            $_SESSION['success'] = 'Đã xóa người dùng vĩnh viễn thành công!';
+            redirect('/users');
+        } catch (\Exception $e) {
+            $db->rollBack();
+            $_SESSION['error'] = 'Lỗi khi xóa người dùng: ' . $e->getMessage();
+            redirect('/users');
+        }
+    }
+}

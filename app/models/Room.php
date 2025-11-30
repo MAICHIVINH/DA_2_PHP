@@ -8,7 +8,7 @@ class Room
 {
     public static function all()
     {
-        return self::paginate('', 1, PHP_INT_MAX); // giữ cho tương thích cũ
+        return self::paginate('', 1, PHP_INT_MAX);
     }
 
     public static function find($id)
@@ -98,12 +98,6 @@ class Room
             $_SESSION['error'] = 'Lỗi khi xóa phòng: ' . $e->getMessage();
         }
     }
-    // public static function count()
-    // {
-    //     $db = \App\Core\Database::getInstance()->getConnection();
-    //     $stmt = $db->query("SELECT COUNT(*) FROM " . strtolower(class_basename(static::class)) . "s");
-    //     return (int)$stmt->fetchColumn();
-    // }
     public static function count($search = '')
     {
         $db = Database::getInstance()->getConnection();

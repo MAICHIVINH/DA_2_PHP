@@ -4,6 +4,7 @@
 namespace App\Core;
 
 use App\Core\Database;
+use App\Models\User;
 
 class Auth
 {
@@ -39,6 +40,14 @@ class Auth
         return null;
     }
 
+    public static function requireLogin()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            $_SESSION['error'] = 'Vui lòng đăng nhập!';
+            redirect(BASE_URL . '/login');
+        }
+    }
+
     public static function requireRole($allowedRoles = [])
     {
         if (!self::check()) {
@@ -69,6 +78,19 @@ class Auth
             self::logout();
         }
     }
+
+    public static function hasRole($role)
+    {
+        return ($_SESSION['role'] ?? '') === $role;
+    }
+
+    // public static function user()
+    // {
+    //     if (isset($_SESSION['user_id'])) {
+    //         return \App\Models\User::find($_SESSION['user_id']);
+    //     }
+    //     return null;
+    // }
 
     public static function logout()
     {

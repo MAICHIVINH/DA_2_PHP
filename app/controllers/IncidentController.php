@@ -80,4 +80,21 @@ class IncidentController
         $_SESSION['success'] = 'Đã xử lý xong lỗi!';
         redirect('/incidents');
     }
+
+     public function delete($id)
+    {
+        Auth::requireRole(['admin', 'technician']);
+        
+        $incident = Incident::findById($id);
+        
+        if (!$incident) {
+            $_SESSION['error'] = 'Không tìm thấy báo lỗi!';
+            redirect('/incidents');
+            return;
+        }
+
+        Incident::delete($id);
+        $_SESSION['success'] = 'Đã xóa báo lỗi thành công!';
+        redirect('/incidents');
+    }
 }

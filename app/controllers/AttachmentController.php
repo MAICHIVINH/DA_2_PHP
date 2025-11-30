@@ -16,10 +16,9 @@ class AttachmentController
             redirect($_SERVER['HTTP_REFERER'] ?? '/dashboard');
         }
 
-        $parent_type = $_POST['parent_type'] ?? null;
         $parent_id   = $_POST['parent_id'] ?? null;
 
-        if (!$parent_type || !$parent_id) {
+        if (!$parent_id) {
             $_SESSION['error'] = 'Thiếu thông tin đính kèm!';
             redirect($_SERVER['HTTP_REFERER'] ?? '/dashboard');
         }
@@ -31,7 +30,7 @@ class AttachmentController
             redirect($_SERVER['HTTP_REFERER'] ?? '/dashboard');
         }
 
-        Attachment::create($parent_type, $parent_id, [
+        Attachment::create($parent_id, [
             'secure_url' => $uploadResult['secure_url'],
             'public_id' => $uploadResult['public_id'] ?? null,
             'original_filename' => $_FILES['file']['name'],

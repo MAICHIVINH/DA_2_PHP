@@ -94,9 +94,10 @@
                 <label>Ghi chú</label>
                 <textarea name="notes" class="form-control" rows="4"><?= htmlspecialchars($device['notes'] ?? '') ?></textarea>
             </div>
-
-            <button type="submit" class="btn btn-warning">Cập nhật thiết bị</button>
-            <a href="<?= BASE_URL ?>/devices" class="btn btn-secondary">Hủy</a>
+            <div class="d-flex justify-content-end gap-2">
+                <a href="<?= BASE_URL ?>/devices" class="btn btn-secondary">Hủy</a>
+                <button type="submit" class="btn btn-warning">Cập nhật thiết bị</button>
+            </div>
         </form>
     </div>
 </div>

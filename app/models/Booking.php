@@ -9,33 +9,83 @@ class Booking
 {
     public static function all()
     {
-        $db = Database::getInstance()->getConnection();
-        $sql = "SELECT b.*, r.name as room_name, u.full_name as user_name, u.role as user_role
-                FROM bookings b
-                LEFT JOIN rooms r ON b.room_id = r.id
-                LEFT JOIN users u ON b.user_id = u.id
-                ORDER BY b.start_time DESC";
-        $stmt = $db->query($sql);
-        return $stmt->fetchAll();
+        return self::paginateForCurrentUser('', 1, PHP_INT_MAX);
     }
 
     public static function allForCurrentUser()
     {
+        return self::paginateForCurrentUser('', 1, PHP_INT_MAX);
+    }
+
+    public static function countForCurrentUser($search = '')
+    {
         $db = Database::getInstance()->getConnection();
 
         if (in_array($_SESSION['role'] ?? '', ['admin'])) {
-            return self::all();
+            // Admin thấy tất cả
+            $sql = "SELECT COUNT(*) FROM bookings b
+                    LEFT JOIN rooms r ON b.room_id = r.id
+                    LEFT JOIN users u ON b.user_id = u.id
+                    WHERE r.name LIKE ? 
+                       OR u.full_name LIKE ? 
+                       OR b.purpose LIKE ?";
+            $stmt = $db->prepare($sql);
+            $like = "%$search%";
+            $stmt->execute([$like, $like, $like]);
+        } else {
+            // User khác chỉ thấy của mình
+            $sql = "SELECT COUNT(*) FROM bookings b
+                    LEFT JOIN rooms r ON b.room_id = r.id
+                    LEFT JOIN users u ON b.user_id = u.id
+                    WHERE b.user_id = ?
+                      AND (r.name LIKE ? 
+                       OR u.full_name LIKE ? 
+                       OR b.purpose LIKE ?)";
+            $stmt = $db->prepare($sql);
+            $like = "%$search%";
+            $stmt->execute([$_SESSION['user_id'], $like, $like, $like]);
         }
-        // Còn lại (student, technician) chỉ thấy của mình
-        $sql = "SELECT b.*, r.name as room_name, u.full_name as user_name, u.role as user_role
-            FROM bookings b
-            LEFT JOIN rooms r ON b.room_id = r.id
-            LEFT JOIN users u ON b.user_id = u.id
-            WHERE b.user_id = ?
-            ORDER BY b.start_time DESC";
 
-        $stmt = $db->prepare($sql);
-        $stmt->execute([$_SESSION['user_id']]);
+        return (int)$stmt->fetchColumn();
+    }
+
+    // ✅ THÊM METHOD PAGINATE
+    public static function paginateForCurrentUser($search = '', $page = 1, $perPage = 5)
+    {
+        $db = Database::getInstance()->getConnection();
+        $offset = ($page - 1) * $perPage;
+
+        if (in_array($_SESSION['role'] ?? '', ['admin'])) {
+            // Admin thấy tất cả
+            $sql = "SELECT b.*, r.name as room_name, u.full_name as user_name, u.role as user_role
+                    FROM bookings b
+                    LEFT JOIN rooms r ON b.room_id = r.id
+                    LEFT JOIN users u ON b.user_id = u.id
+                    WHERE r.name LIKE ? 
+                       OR u.full_name LIKE ? 
+                       OR b.purpose LIKE ?
+                    ORDER BY b.start_time DESC
+                    LIMIT ? OFFSET ?";
+            $stmt = $db->prepare($sql);
+            $like = "%$search%";
+            $stmt->execute([$like, $like, $like, $perPage, $offset]);
+        } else {
+            // User khác chỉ thấy của mình
+            $sql = "SELECT b.*, r.name as room_name, u.full_name as user_name, u.role as user_role
+                    FROM bookings b
+                    LEFT JOIN rooms r ON b.room_id = r.id
+                    LEFT JOIN users u ON b.user_id = u.id
+                    WHERE b.user_id = ?
+                      AND (r.name LIKE ? 
+                       OR u.full_name LIKE ? 
+                       OR b.purpose LIKE ?)
+                    ORDER BY b.start_time DESC
+                    LIMIT ? OFFSET ?";
+            $stmt = $db->prepare($sql);
+            $like = "%$search%";
+            $stmt->execute([$_SESSION['user_id'], $like, $like, $like, $perPage, $offset]);
+        }
+
         return $stmt->fetchAll();
     }
 

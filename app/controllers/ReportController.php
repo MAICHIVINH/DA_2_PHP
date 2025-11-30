@@ -68,7 +68,7 @@ class ReportController
         // Ghi log
         ExcelLog::log(
             'import',
-            'devices',
+            // 'devices',
             $_FILES['excel_file']['name'],
             $_SESSION['user_id'],
             count($rows) - 1,
@@ -154,7 +154,7 @@ class ReportController
         $filename = 'Danh_Sach_Thiet_Bi_' . date('Ymd_His') . '.xlsx';
 
         // Ghi log
-        ExcelLog::log('export', 'devices', $filename, $_SESSION['user_id'], count($devices), count($devices), 0);
+        ExcelLog::log('export', $filename, $_SESSION['user_id'], count($devices), count($devices), 0);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment;filename="' . $filename . '"');

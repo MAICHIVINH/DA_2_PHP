@@ -1,5 +1,4 @@
     <?php
-    // public/index.php – PHIÊN BẢN CUỐI CÙNG, HOÀN HẢO, CHẠY NGON 100%
     session_start();
     require_once '../vendor/autoload.php';
     require_once '../app/config/config.php';
@@ -11,13 +10,11 @@
 
     Auth::validateSession();
 
-    // === LẤY URI CHUẨN ===
     $requestUri = $_SERVER['REQUEST_URI'];
-    $basePath   = dirname($_SERVER['SCRIPT_NAME']); // /quan-ly-thiet-bi/public
+    $basePath   = dirname($_SERVER['SCRIPT_NAME']);
     $uri        = str_replace($basePath, '', parse_url($requestUri, PHP_URL_PATH));
     $uri        = $uri === '' || $uri === '/' ? '/' : '/' . ltrim($uri, '/');
 
-    // === ROUTE RÕ RÀNG, ĐẦY ĐỦ, KHÔNG LỖI ===
     $controllerName = 'AuthController';
     $action = 'login';
     $params         = [];
@@ -39,6 +36,12 @@
             if (!Auth::check()) redirect('/login');
             $controllerName = 'HomeController';
             $action = 'index';
+            break;
+
+        case '/dashboard/export':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'HomeController';
+            $action = 'export';
             break;
 
         case '/users':
@@ -90,10 +93,16 @@
             $action = 'destroy';
             break;
 
+        case '/users/change-password':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'UserController';
+            $action = 'changePassword';
+            break;
+
         case '/rooms/update':
             if (!Auth::check()) redirect('/login');
             $controllerName = 'RoomController';
-            $action = 'update'; // ← Không cần tham số ID vì lấy từ POST
+            $action = 'update';
             break;
 
         case '/rooms/edit':
@@ -129,7 +138,37 @@
             }
             $controllerName = 'RoomController';
             $action = 'delete';
-            $params = [$id]; // ← BÂY GIỜ ĐÚNG RỒI!
+            $params = [$id];
+            break;
+
+        case '/device-types':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'DeviceTypeController';
+            $action = 'index';
+            break;
+
+        case '/device-types/store':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'DeviceTypeController';
+            $action = 'store';
+            break;
+
+        case '/device-types/update':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'DeviceTypeController';
+            $action = 'update';
+            break;
+
+        case '/device-types/delete':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'DeviceTypeController';
+            $action = 'delete';
+            break;
+
+        case '/device-types/force-delete':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'DeviceTypeController';
+            $action = 'forceDelete';
             break;
 
         case '/devices':
@@ -213,7 +252,7 @@
             }
             $controllerName = 'IncidentController';
             $action = 'assign';
-            $params = [$id]; // ← BÂY GIỜ ĐÚNG RỒI!
+            $params = [$id];
             break;
 
         case '/incidents/resolve':
@@ -227,7 +266,17 @@
             $params = [$id];
             break;
 
-        // === LỊCH BẢO TRÌ THIẾT BỊ (MAINTENANCE) – GIỐNG HỆT BÁO LỖI ===
+        case '/incidents/delete':
+            if (!Auth::check()) redirect('/login');
+            if (!$id) {
+                $_SESSION['error'] = 'Thiếu ID báo lỗi!';
+                redirect('/incidents');
+            }
+            $controllerName = 'IncidentController';
+            $action = 'delete';
+            $params = [$id];
+            break;
+
         case '/maintenances':
             if (!Auth::check()) redirect('/login');
             $controllerName = 'MaintenanceController';
@@ -244,6 +293,24 @@
             if (!Auth::check()) redirect('/login');
             $controllerName = 'MaintenanceController';
             $action = 'store';
+            break;
+
+        case '/maintenances/edit':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'MaintenanceController';
+            $action = 'edit';
+            break;
+
+        case '/maintenances/update':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'MaintenanceController';
+            $action = 'update';
+            break;
+
+        case '/maintenances/delete':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'MaintenanceController';
+            $action = 'delete';
             break;
 
         case '/maintenances/start':
@@ -266,6 +333,24 @@
             $controllerName = 'MaintenanceController';
             $action = 'complete';
             $params = [$id];
+            break;
+
+        case '/excel-logs':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'ExcelLogController';
+            $action = 'index';
+            break;
+
+        case '/excel-logs/delete':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'ExcelLogController';
+            $action = 'delete';
+            break;
+
+        case '/excel-logs/clear-all':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'ExcelLogController';
+            $action = 'clearAll';
             break;
 
         case '/reports/devices/export':
@@ -316,11 +401,16 @@
             $action = 'store';
             break;
 
-        // API endpoint để lấy thiết bị theo phòng (AJAX)
         case '/replacements/get-devices':
             if (!Auth::check()) redirect('/login');
             $controllerName = 'ReplacementController';
             $action = 'getDevicesByRoom';
+            break;
+
+        case '/replacements/delete':
+            if (!Auth::check()) redirect('/login');
+            $controllerName = 'ReplacementController';
+            $action = 'delete';
             break;
 
         case '/bookings':
@@ -405,7 +495,6 @@
             break;
     }
 
-    // === GỌI CONTROLLER ===
     $controllerClass = "App\\Controllers\\" . $controllerName;
 
     if (!class_exists($controllerClass)) {

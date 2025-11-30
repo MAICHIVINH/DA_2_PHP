@@ -1,11 +1,9 @@
 <?php
-// app/core/CloudinaryUploader.php – HOÀN CHỈNH 100%, KHÔNG CẦN SDK, CHẠY NGON TRÊN LOCAL!
+
 namespace App\Core;
 
 class CloudinaryUploader
 {
-    // app/core/CloudinaryUploader.php – PHIÊN BẢN CUỐI CÙNG, UPLOAD ĐƯỢC MỌI THỨ 100%!
-
     public static function upload($file)
     {
         $cloudName = CLOUDINARY_CLOUD_NAME;
@@ -14,12 +12,9 @@ class CloudinaryUploader
         $timestamp = time();
 
         $isImage = preg_match('/^image\//i', $file['type']);
-        $isVideo = preg_match('/^video\//i', $file['type']);
 
         if ($isImage) {
             $resourceType = 'image';
-        } elseif ($isVideo) {
-            $resourceType = 'video';
         } else {
             $resourceType = 'raw';
         }

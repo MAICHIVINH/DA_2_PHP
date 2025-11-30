@@ -17,171 +17,181 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
 
     <style>
-        /* ===== BODY & BASE ===== */
+        :root {
+            --primary: #2563eb;
+            /* Xanh dương đậm - chủ đạo */
+            --primary-light: #60a5fa;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            /* Xanh lá tươi */
+            --success-light: #34d399;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-700: #334155;
+            --gray-900: #0f172a;
+            --sidebar-bg: #dcdfe9ff;
+            /* Đen xám đậm - sang trọng */
+            --sidebar-active: #2563eb;
+            --border-radius: 14px;
+        }
+
+        /* ===== BODY ===== */
         body {
-            background: #f4f7fd;
-            /* nền sáng dịu mắt */
-            font-family: 'Inter', sans-serif;
-            overflow: hidden;
-            /* không scroll cả page */
-            color: #1f2937;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--gray-900);
+            min-height: 100vh;
         }
 
         /* ===== SIDEBAR ===== */
         .sidebar {
-            width: 260px;
+            width: 270px;
             height: 100vh;
             position: fixed;
             top: 0;
             left: 0;
-            background: #f1f1f1ff;
-            /* màu tối hiện đại */
-            color: #f1f5f9;
-            padding-top: 25px;
-            overflow: hidden;
-            box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+            background: var(--sidebar-bg);
+            color: #cbd5e1;
+            padding-top: 30px;
+            box-shadow: 6px 0 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
         }
 
         .sidebar h4 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #7024c6ff;
+            color: #247ae2ff;
+            font-weight: 800;
+            font-size: 22px;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
             letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .sidebar a {
-            color: #000000ff;
-            padding: 14px 25px;
+            color: #080808ff;
+            padding: 14px 24px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 16px;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 500;
             text-decoration: none;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
-            border-radius: 0 12px 12px 0;
+            margin: 4px 12px;
+            border-radius: 10px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(37, 99, 235, 0.2);
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: var(--primary);
+            color: white !important;
+            border-left-color: #93c5fd;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
         }
 
         .sidebar a i {
             font-size: 18px;
-            color: #000000ff;
-            transition: 0.3s;
-        }
-
-        .sidebar a:hover {
-            background: #6b96d3ff;
-            color: #fff;
-            border-left: 4px solid #38bdf8;
-            /* gradient xanh sáng */
-        }
-
-        .sidebar .active {
-            background: #3b82f6;
-            color: #fff !important;
-            border-left: 4px solid #fff;
+            width: 24px;
+            text-align: center;
         }
 
         hr {
-            border-color: rgba(255, 255, 255, 0.2);
-            margin: 20px 0;
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 24px 20px;
         }
 
         /* ===== CONTENT ===== */
         .content-wrapper {
-            margin-left: 260px;
-            height: 100vh;
-            overflow-y: auto;
-            /* chỉ content scroll */
+            margin-left: 270px;
+            min-height: 100vh;
             padding: 30px;
-            background: #f4f7fd;
+            background: transparent;
         }
 
         .content-box {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            /* transition: transform 0.2s ease, box-shadow 0.2s ease; */
+            background: white;
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e7ff;
         }
 
-        /* .content-box:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    } */
-
-        /* ===== CARDS ===== */
+        /* ===== CARDS DASHBOARD ===== */
         .card {
             border: none;
-            border-radius: 14px;
-            /* transition: transform 0.2s ease, box-shadow 0.2s ease; */
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
         }
 
-        /* .card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 20px rgba(0,0,0,0.15);
-    } */
-
-        .card .card-body {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        /* Dashboard card colors */
         .card-primary {
-            background: linear-gradient(135deg, #3b82f6, #60a5fa);
-            color: #fff;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
         }
 
         .card-success {
-            background: linear-gradient(135deg, #22c55e, #4ade80);
-            color: #fff;
+            background: linear-gradient(135deg, #10b981, #34d399);
         }
 
         .card-warning {
-            background: linear-gradient(135deg, #f59e0b, #fcd34d);
-            color: #fff;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
         }
 
         .card-danger {
             background: linear-gradient(135deg, #ef4444, #f87171);
-            color: #fff;
         }
 
         .card-info {
-            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-            color: #fff;
+            background: linear-gradient(135deg, #0ea5e9, #22d3ee);
         }
 
         .card i {
-            font-size: 36px;
-            opacity: 0.85;
+            font-size: 42px;
+            opacity: 0.9;
         }
 
-        /* Quick action buttons */
+        .card .card-body {
+            padding: 24px;
+        }
+
         .quick-action-btn {
             border-radius: 12px;
-            padding: 14px 22px;
+            padding: 14px 24px;
             font-weight: 600;
+            font-size: 15px;
             transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .quick-action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
         }
 
-        /* TOAST */
         .toast-container {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 9999;
         }
-    </style>
 
+        .text-danger {
+            color: #f91919ff !important;
+        }
+
+        .text-danger:hover {
+            color: #ffffffff !important;
+            background: rgba(167, 34, 34, 0.2) !important;
+        }
+    </style>
 
 
 </head>
@@ -189,7 +199,9 @@
 <body>
 
     <div class="sidebar">
-        <h4 class="text-center mb-4">PHÒNG LAB</h4>
+        <h4 class="text-center mb-4">
+            Quản Lý Phòng Lab
+        </h4>
 
         <a href="<?= BASE_URL ?>/dashboard" class="<?= strpos($_SERVER['REQUEST_URI'], '/dashboard') !== false ? 'active' : '' ?>">
             <i class="fa-solid fa-house"></i> Trang chủ
@@ -199,12 +211,20 @@
             <a href="<?= BASE_URL ?>/users" class="<?= strpos($_SERVER['REQUEST_URI'], '/users') !== false ? 'active' : '' ?>">
                 <i class="fa-solid fa-users"></i> Quản lý người dùng
             </a>
+
             <a href="<?= BASE_URL ?>/rooms" class="<?= strpos($_SERVER['REQUEST_URI'], '/rooms') !== false ? 'active' : '' ?>">
                 <i class="fa-solid fa-door-open"></i> Quản lý phòng
+            </a>
+
+            <a href="<?= BASE_URL ?>/excel-logs" class="<?= strpos($_SERVER['REQUEST_URI'], '/excel-logs') !== false ? 'active' : '' ?>">
+                <i class="fa-solid fa-file-excel"></i> Lịch sử Excel
             </a>
         <?php endif; ?>
 
         <?php if (in_array($_SESSION['role'], ['admin', 'technician'])): ?>
+            <a href="<?= BASE_URL ?>/device-types" class="<?= strpos($_SERVER['REQUEST_URI'], '/device-types') !== false ? 'active' : '' ?>">
+                <i class="fa-solid fa-list"></i> Quản lý loại thiết bị
+            </a>
             <a href="<?= BASE_URL ?>/devices" class="<?= strpos($_SERVER['REQUEST_URI'], '/devices') !== false ? 'active' : '' ?>">
                 <i class="fa-solid fa-microchip"></i> Quản lý thiết bị
             </a>

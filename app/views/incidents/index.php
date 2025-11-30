@@ -54,6 +54,14 @@ ob_start(); ?>
                             <?php if ($i['status'] == 'in_progress' && in_array($_SESSION['role'], ['admin', 'technician'])): ?>
                                 <a href="<?= BASE_URL ?>/incidents/resolve?id=<?= $i['id'] ?>" class="btn btn-sm btn-success">Đã sửa xong</a>
                             <?php endif; ?>
+                            <?php if (in_array($_SESSION['role'], ['admin', 'technician'])): ?>
+                                <a href="<?= BASE_URL ?>/incidents/delete?id=<?= $i['id'] ?>"
+                                    class="btn btn-sm btn-danger"
+                                    title="Xóa báo lỗi"
+                                    onclick="return confirm('Bạn có chắc muốn xóa báo lỗi \" <?= htmlspecialchars($i['title']) ?>\"?\n\nHành động này không thể hoàn tác!')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
@@ -72,7 +80,7 @@ ob_start(); ?>
 </div>
 <!-- MODAL BÁO LỖI -->
 <div class="modal fade" id="modalReportIncident" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <form method="POST" action="<?= BASE_URL ?>/incidents/store">
                 <div class="modal-header bg-danger text-white">

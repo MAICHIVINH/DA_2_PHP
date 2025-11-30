@@ -7,16 +7,21 @@ ob_start(); ?>
             <form class="d-flex" method="GET" action="<?= BASE_URL ?>/bookings">
                 <input type="hidden" name="page" value="1">
                 <input type="text" name="search" class="form-control me-2"
-                    placeholder="Tìm kiếm..."
+                    placeholder="Tìm phòng, người đặt, mục đích..."
                     value="<?= htmlspecialchars($search ?? '') ?>">
                 <button class="btn btn-outline-primary" type="submit">
                     <i class="bi bi-search"></i>
                 </button>
             </form>
         </div>
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBooking">
-            + Đặt phòng mới
-        </button>
+        <div class="d-flex gap-2">
+            <a href="<?= BASE_URL ?>/bookings/calendar" class="btn btn-info text-white">
+                <i class="fas fa-calendar"></i> Lịch tổng quan
+            </a>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBooking">
+                + Đặt phòng mới
+            </button>
+        </div>
     </div>
 
     <div class="table-responsive">
@@ -28,7 +33,7 @@ ob_start(); ?>
                     <th>Thời gian</th>
                     <th>Mục đích</th>
                     <th>Trạng thái</th>
-                    <th>Hành động</th>
+                    <th class="text-center">Hành động</th>
                 </tr>
             </thead>
             <tbody>
@@ -61,8 +66,8 @@ ob_start(); ?>
                                 <?= $statusText ?>
                             </span>
                         </td>
-                        <td>
-                            <div class="btn-group" role="group">
+                        <td class="text-center">
+                            <div class="btn-group gap-1" role="group">
 
                                 <!-- NÚT SỬA: CHỈ HIỆN KHI PENDING -->
                                 <?php if ($b['status'] === 'pending'): ?>
@@ -113,7 +118,7 @@ ob_start(); ?>
                             <!-- MODAL SỬA ĐẶT PHÒNG -->
                             <?php if ($b['status'] === 'pending'): ?>
                                 <div class="modal fade" id="modalEdit<?= $b['id'] ?>" tabindex="-1">
-                                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                                    <div class="modal-dialog modal-lg">
                                         <div class="modal-content">
                                             <div class="modal-header bg-warning text-dark">
                                                 <h5 class="modal-title">Sửa đặt phòng</h5>
@@ -310,11 +315,22 @@ ob_start(); ?>
             </tbody>
         </table>
     </div>
+     <div class="mt-5">
+        <?php
+        $url = BASE_URL . '/bookings';
+        $params = [];
+        if (!empty($search)) $params['search'] = $search;
+        if (!empty($params)) {
+            $url .= '?' . http_build_query($params);
+        }
+        ?>
+        <?= \App\Core\Pagination::render($pagination, $url) ?>
+    </div>
 </div>
 
 <!-- MODAL ĐẶT PHÒNG LAB -->
 <div class="modal fade" id="modalBooking" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
 
             <div class="modal-header bg-primary text-white">

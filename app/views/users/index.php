@@ -26,7 +26,7 @@
                     <th>Username</th>
                     <th>Vai trò</th>
                     <th>Trạng thái</th>
-                    <th>Hành động</th>
+                    <th class="text-center">Hành động</th>
                 </tr>
             </thead>
             <tbody>
@@ -47,11 +47,17 @@
                             </span>
                         </td>
                         <td class="text-center">
-                            <div class="btn-group" role="group">
+                            <div class="btn-group gap-2" role="group">
                                 <button class="btn btn-sm btn-warning"
                                     onclick='openEditModal(<?= json_encode($u, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                                     title="Sửa">
-                                    Sửa
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-info text-white"
+                                    onclick='openChangePasswordModal(<?= json_encode($u, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
+                                    title="Đổi mật khẩu">
+                                    <i class="bi bi-key"></i>
                                 </button>
 
                                 <?php if ($u['id'] != $_SESSION['user_id']): ?>
@@ -59,7 +65,7 @@
                                         <button class="btn btn-sm btn-secondary"
                                             onclick='openLockModal(<?= json_encode($u, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                                             title="Khóa tài khoản">
-                                            Khóa
+                                            <i class="bi bi-lock"></i>
                                         </button>
                                     <?php else: ?>
                                         <span class="btn btn-sm btn-success btn-disabled" title="Đã khóa">Đã khóa</span>
@@ -76,7 +82,7 @@
                                         <button class="btn btn-sm btn-danger"
                                             onclick='openDeleteModal(<?= json_encode($u, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                                             title="Xóa vĩnh viễn">
-                                            Xóa
+                                            <i class="bi bi-trash"></i>
                                         </button>
                                     <?php else: ?>
                                         <button class="btn btn-sm btn-outline-danger" disabled title="Không thể xóa Admin cuối cùng">
@@ -105,10 +111,10 @@
 
 <!-- Modal Thêm Người Dùng -->
 <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="addUserModalLabel">➕ Thêm người dùng mới</h5>
+                <h5 class="modal-title" id="addUserModalLabel">Thêm người dùng mới</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="POST" action="<?= BASE_URL ?>/users/store">
@@ -145,7 +151,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="submit" class="btn btn-success">Tạo người dùng</button>
+                    <button type="submit" class="btn btn-success">Thêm</button>
                 </div>
             </form>
         </div>
@@ -154,10 +160,10 @@
 
 <!-- Modal Sửa Người Dùng -->
 <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-warning text-dark">
-                <h5 class="modal-title" id="editUserModalLabel">✏️ Sửa thông tin người dùng</h5>
+                <h5 class="modal-title" id="editUserModalLabel">Sửa thông tin người dùng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="POST" action="<?= BASE_URL ?>/users/update" id="editUserForm">
@@ -211,7 +217,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-secondary text-white">
-                <h5 class="modal-title" id="lockUserModalLabel">🔒 Xác nhận khóa tài khoản</h5>
+                <h5 class="modal-title" id="lockUserModalLabel">Xác nhận khóa tài khoản</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -229,7 +235,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <a href="#" id="confirmLockBtn" class="btn btn-warning">
-                    <i class="bi bi-lock"></i> Xác nhận khóa
+                     Xác nhận khóa
                 </a>
             </div>
         </div>
@@ -241,12 +247,12 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="deleteUserModalLabel">🗑️ Xác nhận xóa vĩnh viễn</h5>
+                <h5 class="modal-title" id="deleteUserModalLabel">Xác nhận xóa vĩnh viễn</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="text-center mb-3">
-                    <i class="bi bi-trash-fill text-danger" style="font-size: 4rem;"></i>
+                    <i class="bi bi-trash-fill text-danger" style="font-size: 3rem;"></i>
                 </div>
                 <p class="text-center fs-5">Bạn có chắc chắn muốn <strong class="text-danger">XÓA VĨNH VIỄN</strong> người dùng này không?</p>
                 <div class="alert alert-danger">
@@ -259,9 +265,51 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
-                    <i class="bi bi-trash"></i> Xác nhận xóa
+                    Xác nhận xóa
                 </a>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Đổi Mật Khẩu -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">Đổi mật khẩu</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="<?= BASE_URL ?>/users/change-password">
+                <div class="modal-body">
+                    <input type="hidden" name="user_id" id="cp_user_id">
+
+                    <div class="alert alert-info">
+                        <strong>Người dùng:</strong> <span id="cp_full_name"></span> (<span id="cp_username"></span>)
+                    </div>
+
+                    <?php if (!(isset($_SESSION['role']) && $_SESSION['role'] === 'admin')): ?>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu hiện tại <span class="text-danger">*</span></label>
+                            <input type="password" name="current_password" class="form-control" required>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu mới <span class="text-danger">*</span></label>
+                        <input type="password" name="new_password" class="form-control" required minlength="6">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                        <input type="password" name="confirm_password" class="form-control" required minlength="6">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật mật khẩu</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -298,6 +346,15 @@
         document.getElementById('confirmDeleteBtn').href = "<?= BASE_URL ?>/users/destroy?id=" + user.id;
 
         const modal = new bootstrap.Modal(document.getElementById('deleteUserModal'));
+        modal.show();
+    }
+
+    function openChangePasswordModal(user) {
+        document.getElementById('cp_user_id').value = user.id;
+        document.getElementById('cp_full_name').textContent = user.full_name || '-';
+        document.getElementById('cp_username').textContent = user.username;
+
+        const modal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
         modal.show();
     }
 </script>

@@ -12,8 +12,20 @@ class BookingController
     public function index()
     {
         Auth::requireRole(['admin', 'technician', 'lecturer', 'student']);
-        $bookings = Booking::allForCurrentUser();
-        view('bookings/index', ['bookings' => $bookings]);
+
+        $search = trim($_GET['search'] ?? '');
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $perPage = 9;
+
+        $total = Booking::countForCurrentUser($search);
+        $pagination = \App\Core\Pagination::create($total, $perPage, $page);
+        $bookings = Booking::paginateForCurrentUser($search, $page, $perPage);
+
+        view('bookings/index', [
+            'bookings' => $bookings,
+            'pagination' => $pagination,
+            'search' => $search
+        ]);
     }
 
     public function show($id)
@@ -104,7 +116,7 @@ class BookingController
     {
         Auth::requireRole(['admin', 'lecturer', 'student']);
         $id = $_POST['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID đặt phòng!';
             redirect('/bookings');
@@ -144,7 +156,7 @@ class BookingController
     {
         Auth::requireRole(['admin', 'lecturer']);
         $id = $_GET['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID đặt phòng!';
             redirect('/bookings');
@@ -158,7 +170,7 @@ class BookingController
     {
         Auth::requireRole(['admin', 'lecturer']);
         $id = $_GET['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID đặt phòng!';
             redirect('/bookings');
@@ -172,13 +184,13 @@ class BookingController
     {
         Auth::requireRole(['admin', 'lecturer', 'student']);
         $id = $_GET['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID đặt phòng!';
             redirect('/bookings');
         }
         $booking = Booking::find($id);
-        
+
         if (!$booking) {
             $_SESSION['error'] = 'Lịch đặt không tồn tại!';
             redirect('/bookings');
@@ -205,13 +217,13 @@ class BookingController
     {
         Auth::requireRole(['admin', 'lecturer', 'student']);
         $id = $_GET['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID đặt phòng!';
             redirect('/bookings');
         }
         $booking = Booking::find($id);
-        
+
         if (!$booking) {
             $_SESSION['error'] = 'Lịch đặt không tồn tại!';
             redirect('/bookings');
@@ -223,7 +235,7 @@ class BookingController
         } else {
             $_SESSION['error'] = 'Bạn không có quyền xóa lịch đặt này!';
         }
-        
+
         redirect('/bookings');
     }
 

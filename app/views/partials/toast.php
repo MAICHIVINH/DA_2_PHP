@@ -1,10 +1,9 @@
 <script>
-    // Tùy chỉnh Toastr toàn cục (tùy chọn, để toast đẹp hơn và nhất quán)
     toastr.options = {
         "closeButton": true,
         "progressBar": true,
-        "positionClass": "toast-top-right", // Vị trí toast
-        "timeOut": "5000", // Thời gian tự ẩn (5 giây)
+        "positionClass": "toast-top-right",
+        "timeOut": "5000",
         "extendedTimeOut": "1000",
         "preventDuplicates": true
     };

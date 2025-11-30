@@ -41,13 +41,13 @@
                         <button class="btn btn-sm btn-warning"
                             onclick='openEditModal(<?= json_encode($r, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                             title="Sửa">
-                            Sửa
+                            <i class="bi bi-pencil"></i>
                         </button>
 
                         <button class="btn btn-sm btn-danger"
                             onclick='openDeleteModal(<?= json_encode($r, JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                             title="Xóa">
-                            Xóa
+                            <i class="bi bi-trash"></i>
                         </button>
                     </td>
                 </tr>
@@ -69,10 +69,10 @@
 
 <!-- Modal Thêm Phòng -->
 <div class="modal fade" id="addRoomModal" tabindex="-1" aria-labelledby="addRoomModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="addRoomModalLabel">➕ Thêm phòng lab mới</h5>
+                <h5 class="modal-title" id="addRoomModalLabel">Thêm phòng lab mới</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="POST" action="<?= BASE_URL ?>/rooms/store">
@@ -99,7 +99,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="submit" class="btn btn-success">Tạo phòng</button>
+                    <button type="submit" class="btn btn-primary">Tạo phòng</button>
                 </div>
             </form>
         </div>
@@ -108,10 +108,10 @@
 
 <!-- Modal Sửa Phòng -->
 <div class="modal fade" id="editRoomModal" tabindex="-1" aria-labelledby="editRoomModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-warning text-dark">
-                <h5 class="modal-title" id="editRoomModalLabel">✏️ Sửa thông tin phòng</h5>
+                <h5 class="modal-title" id="editRoomModalLabel">Sửa thông tin phòng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="POST" action="<?= BASE_URL ?>/rooms/update" id="editRoomForm">
@@ -139,7 +139,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="submit" class="btn btn-success">Cập nhật</button>
+                    <button type="submit" class="btn btn-warning">Cập nhật</button>
                 </div>
             </form>
         </div>
@@ -151,12 +151,12 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="deleteRoomModalLabel">🗑️ Xác nhận xóa phòng</h5>
+                <h5 class="modal-title" id="deleteRoomModalLabel">Xác nhận xóa phòng</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="text-center mb-3">
-                    <i class="bi bi-trash-fill text-danger" style="font-size: 4rem;"></i>
+                    <i class="bi bi-trash-fill text-danger" style="font-size: 3rem;"></i>
                 </div>
                 <p class="text-center fs-5">Bạn có chắc chắn muốn <strong class="text-danger">XÓA</strong> phòng này không?</p>
                 <div class="alert alert-danger">
@@ -169,7 +169,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
-                    <i class="bi bi-trash"></i> Xác nhận xóa
+                     Xác nhận xóa
                 </a>
             </div>
         </div>

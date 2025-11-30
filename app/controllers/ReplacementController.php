@@ -12,8 +12,25 @@ class ReplacementController
     public function index()
     {
         Auth::requireRole(['admin', 'technician']);
-        $replacements = Replacement::all();
-        view('replacements/index', ['replacements' => $replacements]);
+
+        $search = trim($_GET['search'] ?? '');
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $perPage = 3;
+
+        $total = Replacement::count($search);
+        $pagination = \App\Core\Pagination::create($total, $perPage, $page);
+        $replacements = Replacement::paginate($search, $page, $perPage);
+
+        $rooms = Room::getAllExceptWarehouse();
+        $warehouseDevices = Device::getWarehouseDevices();
+
+        view('replacements/index', [
+            'replacements' => $replacements,
+            'pagination' => $pagination,
+            'search' => $search,
+            'rooms' => $rooms,
+            'warehouseDevices' => $warehouseDevices
+        ]);
     }
 
     public function create()
@@ -63,19 +80,19 @@ class ReplacementController
         // Validation
         if (!$data['room_id'] || !$data['old_device_id'] || !$data['new_device_id']) {
             $_SESSION['error'] = 'Vui lòng điền đầy đủ thông tin!';
-            redirect('/replacements/create');
+            redirect('/replacements');
             return;
         }
 
         if ($data['old_device_id'] === $data['new_device_id']) {
             $_SESSION['error'] = 'Không thể thay thế cùng một thiết bị!';
-            redirect('/replacements/create');
+            redirect('/replacements');
             return;
         }
 
         if (empty($data['reason'])) {
             $_SESSION['error'] = 'Vui lòng nhập lý do thay thế!';
-            redirect('/replacements/create');
+            redirect('/replacements');
             return;
         }
 
@@ -86,9 +103,9 @@ class ReplacementController
     public function delete()
     {
         Auth::requireRole(['admin', 'technician']);
-        
+
         $id = $_GET['id'] ?? null;
-        
+
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID lịch sử thay thế!';
             redirect('/replacements');
@@ -96,7 +113,7 @@ class ReplacementController
         }
 
         $replacement = Replacement::find($id);
-        
+
         if (!$replacement) {
             $_SESSION['error'] = 'Không tìm thấy lịch sử thay thế!';
             redirect('/replacements');

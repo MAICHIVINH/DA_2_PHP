@@ -9,21 +9,7 @@ class Replacement
 {
     public static function all()
     {
-        $db = Database::getInstance()->getConnection();
-        $sql = "SELECT r.*, 
-                       d1.asset_tag as old_asset_tag, 
-                       d1.model as old_model,
-                       d2.asset_tag as new_asset_tag,
-                       d2.model as new_model,
-                       u.full_name as replaced_by_name,
-                       room.name as room_name
-                FROM replacements r
-                LEFT JOIN devices d1 ON r.old_device_id = d1.id
-                LEFT JOIN devices d2 ON r.new_device_id = d2.id
-                LEFT JOIN users u ON r.replaced_by = u.id
-                LEFT JOIN rooms room ON r.room_id = room.id
-                ORDER BY r.replaced_at DESC";
-        return $db->query($sql)->fetchAll();
+        return self::paginate('', 1, PHP_INT_MAX);
     }
 
     public static function find($id)
@@ -44,6 +30,57 @@ class Replacement
                         WHERE r.id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch();
+    }
+
+    public static function count($search = '')
+    {
+        $db = Database::getInstance()->getConnection();
+        $sql = "SELECT COUNT(*) FROM replacements r
+                LEFT JOIN devices d1 ON r.old_device_id = d1.id
+                LEFT JOIN devices d2 ON r.new_device_id = d2.id
+                LEFT JOIN users u ON r.replaced_by = u.id
+                LEFT JOIN rooms room ON r.room_id = room.id
+                WHERE d1.asset_tag LIKE ? 
+                   OR d2.asset_tag LIKE ? 
+                   OR r.reason LIKE ? 
+                   OR u.full_name LIKE ?
+                   OR room.name LIKE ?";
+        $stmt = $db->prepare($sql);
+        $like = "%$search%";
+        $stmt->execute([$like, $like, $like, $like, $like]);
+        return (int)$stmt->fetchColumn();
+    }
+
+    // ✅ THÊM METHOD PAGINATE
+    public static function paginate($search = '', $page = 1, $perPage = 3)
+    {
+        $db = Database::getInstance()->getConnection();
+        $offset = ($page - 1) * $perPage;
+
+        $sql = "SELECT r.*, 
+                       d1.asset_tag as old_asset_tag, 
+                       d1.model as old_model,
+                       d2.asset_tag as new_asset_tag,
+                       d2.model as new_model,
+                       u.full_name as replaced_by_name,
+                       room.name as room_name
+                FROM replacements r
+                LEFT JOIN devices d1 ON r.old_device_id = d1.id
+                LEFT JOIN devices d2 ON r.new_device_id = d2.id
+                LEFT JOIN users u ON r.replaced_by = u.id
+                LEFT JOIN rooms room ON r.room_id = room.id
+                WHERE d1.asset_tag LIKE ? 
+                   OR d2.asset_tag LIKE ? 
+                   OR r.reason LIKE ? 
+                   OR u.full_name LIKE ?
+                   OR room.name LIKE ?
+                ORDER BY r.replaced_at DESC
+                LIMIT ? OFFSET ?";
+
+        $stmt = $db->prepare($sql);
+        $like = "%$search%";
+        $stmt->execute([$like, $like, $like, $like, $like, $perPage, $offset]);
+        return $stmt->fetchAll();
     }
 
     public static function create($data)

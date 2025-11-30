@@ -60,6 +60,13 @@ class Incident
         $stmt->execute([$id]);
     }
 
+    public static function delete($id)
+    {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("DELETE FROM incidents WHERE id = ?");
+        $stmt->execute([$id]);
+    }
+
     public static function count($search = '')
     {
         $db = Database::getInstance()->getConnection();

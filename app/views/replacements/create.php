@@ -1,8 +1,8 @@
 <?php ob_start(); ?>
 
-<form method="POST" action="<?= BASE_URL ?>/replacements/store" id="replacementForm">
+<form method="POST" action="<?= BASE_URL ?>/replacements/store" id="replacementForm" width="300px">
     <!-- Bước 1: Chọn phòng -->
-    <div class="card mb-3">
+    <div class="card mb-3" style="width: 800px;">
         <div class="card-header bg-primary text-white">
             <strong>Bước 1:</strong> Chọn phòng cần thay thế thiết bị
         </div>
@@ -23,7 +23,7 @@
     </div>
 
     <!-- Bước 2: Chọn thiết bị cũ -->
-    <div class="card mb-3" id="oldDeviceSection" style="display: none;">
+    <div class="card mb-3" id="oldDeviceSection" style="display: none; width: 800px;">
         <div class="card-header bg-warning">
             <strong>Bước 2:</strong> Chọn thiết bị cần thay thế (từ phòng đã chọn)
         </div>
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Bước 3: Chọn thiết bị mới từ kho -->
-    <div class="card mb-3" id="newDeviceSection" style="display: none;">
+    <div class="card mb-3" id="newDeviceSection" style="display: none; width: 800px;">
         <div class="card-header bg-success text-white">
             <strong>Bước 3:</strong> Chọn thiết bị mới từ kho
         </div>
@@ -68,7 +68,7 @@
     </div>
 
     <!-- Bước 4: Thông tin thay thế -->
-    <div class="card mb-3" id="reasonSection" style="display: none;">
+    <div class="card mb-3" id="reasonSection" style="display: none; width: 800px;">
         <div class="card-header bg-info text-white">
             <strong>Bước 4:</strong> Thông tin thay thế
         </div>
@@ -88,11 +88,11 @@
 
     <!-- Nút submit -->
     <div id="submitSection" style="display: none;">
-        <button type="submit" class="btn btn-danger btn-lg">
-            <i class="fas fa-exchange-alt"></i> Thực hiện thay thế
+        <button type="submit" class="btn btn-danger">
+            Thực hiện thay thế
         </button>
-        <a href="<?= BASE_URL ?>/replacements" class="btn btn-secondary btn-lg">
-            <i class="fas fa-times"></i> Hủy
+        <a href="<?= BASE_URL ?>/replacements" class="btn btn-secondary">
+            Hủy
         </a>
     </div>
 </form>

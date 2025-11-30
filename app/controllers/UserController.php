@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Core\Auth;
 use App\Models\User;
 
+
 class UserController
 {
     public function index()
@@ -13,7 +14,7 @@ class UserController
 
         $search = trim($_GET['search'] ?? '');
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = 3;
+        $perPage = 9;
 
         $total = User::count($search);
         $pagination = \App\Core\Pagination::create($total, $perPage, $page);
@@ -220,6 +221,85 @@ class UserController
         } catch (\Exception $e) {
             $db->rollBack();
             $_SESSION['error'] = 'Lỗi khi xóa người dùng: ' . $e->getMessage();
+            redirect('/users');
+        }
+    }
+
+    public function changePassword()
+    {
+        // Kiểm tra quyền: Admin có thể đổi mật khẩu bất kỳ ai, user thường chỉ đổi của mình
+        $isAdmin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
+        $currentUserId = $_SESSION['user_id'] ?? null;
+        $targetUserId = $_POST['user_id'] ?? null;
+
+        if (!$targetUserId) {
+            $_SESSION['error'] = 'Thiếu thông tin người dùng!';
+            redirect('/users');
+        }
+
+        // Nếu không phải admin và đổi mật khẩu người khác
+        if (!$isAdmin && $currentUserId != $targetUserId) {
+            $_SESSION['error'] = 'Bạn không có quyền đổi mật khẩu người khác!';
+            redirect('/users');
+        }
+
+        $currentPassword = $_POST['current_password'] ?? '';
+        $newPassword = $_POST['new_password'] ?? '';
+        $confirmPassword = $_POST['confirm_password'] ?? '';
+
+        // Validate
+        if (empty($newPassword) || empty($confirmPassword)) {
+            $_SESSION['error'] = 'Vui lòng nhập đầy đủ thông tin!';
+            redirect('/users');
+        }
+
+        if (strlen($newPassword) < 6) {
+            $_SESSION['error'] = 'Mật khẩu mới phải có ít nhất 6 ký tự!';
+            redirect('/users');
+        }
+
+        if ($newPassword !== $confirmPassword) {
+            $_SESSION['error'] = 'Mật khẩu xác nhận không khớp!';
+            redirect('/users');
+        }
+
+        $db = \App\Core\Database::getInstance()->getConnection();
+
+        try {
+            // Lấy thông tin user
+            $stmt = $db->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
+            $stmt->execute([$targetUserId]);
+            $user = $stmt->fetch();
+
+            if (!$user) {
+                $_SESSION['error'] = 'Không tìm thấy người dùng!';
+                redirect('/users');
+            }
+
+            // Nếu không phải admin, phải xác thực mật khẩu hiện tại
+            if (!$isAdmin) {
+                if (empty($currentPassword)) {
+                    $_SESSION['error'] = 'Vui lòng nhập mật khẩu hiện tại!';
+                    redirect('/users');
+                }
+
+                if (!password_verify($currentPassword, $user['password_hash'])) {
+                    $_SESSION['error'] = 'Mật khẩu hiện tại không đúng!';
+                    redirect('/users');
+                }
+            }
+
+            // Mã hóa mật khẩu mới
+            $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+
+            // Cập nhật mật khẩu
+            $stmt = $db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+            $stmt->execute([$newPasswordHash, $targetUserId]);
+
+            $_SESSION['success'] = 'Đổi mật khẩu thành công!';
+            redirect('/users');
+        } catch (\Exception $e) {
+            $_SESSION['error'] = 'Lỗi khi đổi mật khẩu: ' . $e->getMessage();
             redirect('/users');
         }
     }

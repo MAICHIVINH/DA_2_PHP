@@ -106,23 +106,23 @@ ob_start(); ?>
 
                         <!-- HÀNH ĐỘNG -->
                         <td>
-                            <div class="btn-group">
+                            <div class="btn-group gap-1">
                                 <a href="<?= BASE_URL ?>/devices/show/<?= $d['id'] ?>"
                                     class="btn btn-sm btn-info">
-                                    Xem
+                                    <i class="bi bi-eye"></i>
                                 </a>
 
                                 <?php if (in_array($_SESSION['role'], ['admin', 'technician'])): ?>
                                     <a href="<?= BASE_URL ?>/devices/edit?id=<?= $d['id'] ?>"
                                         class="btn btn-sm btn-warning">
-                                        Sửa
+                                        <i class="bi bi-pencil"></i>
                                     </a>
 
-                                    <a href="<?= BASE_URL ?>/devices/delete?id=<?= $d['id'] ?>"
-                                        class="btn btn-sm btn-danger"
-                                        onclick="return confirm('Xóa thiết bị \" <?= htmlspecialchars($d['asset_tag']) ?>\"?')">
-                                        Xóa
-                                    </a>
+                                    <button class="btn btn-sm btn-danger"
+                                        onclick="openDeleteModal(<?= $d['id'] ?>, '<?= htmlspecialchars($d['asset_tag'], ENT_QUOTES) ?>')"
+                                        title="Xóa thiết bị">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 <?php endif; ?>
                             </div>
                         </td>
@@ -144,6 +144,45 @@ ob_start(); ?>
         <?= \App\Core\Pagination::render($pagination, $url) ?>
     </div>
 </div>
+
+<div class="modal fade" id="modalDeleteDevice" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 3rem;"></i>
+                </div>
+
+                <p class="text-center fs-5 mb-0">
+                    Bạn có thật sự muốn xóa thiết bị <strong class="text-danger" id="delete_asset_tag"></strong> hay không?
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
+                     Xóa
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function openDeleteModal(id, assetTag) {
+        document.getElementById('delete_asset_tag').textContent = assetTag;
+        document.getElementById('confirmDeleteBtn').href = '<?= BASE_URL ?>/devices/delete?id=' + id;
+
+        const modal = new bootstrap.Modal(document.getElementById('modalDeleteDevice'));
+        modal.show();
+    }
+</script>
 <?php
 $content = ob_get_clean();
 require '../app/views/layouts/admin.php';

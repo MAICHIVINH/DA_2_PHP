@@ -39,4 +39,12 @@ class User {
         $stmt->execute([$like, $like, $like, $like, $perPage, $offset]);
         return $stmt->fetchAll();
     }
+
+    public static function find($id)
+    {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
+        $stmt->execute([$id]);
+        return $stmt->fetch(); // trả về mảng hoặc false
+    }
 }

@@ -1,5 +1,4 @@
 <?php
-// app/controllers/AuthController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -28,13 +27,11 @@ class AuthController
         $user = $stmt->fetch();
 
         if ($user) {
-            // Nếu tài khoản bị khóa
             if (!$user['is_active']) {
                 $_SESSION['error'] = 'Tài khoản của bạn đã bị khóa!';
                 redirect('/login');
             }
 
-            // Kiểm tra mật khẩu
             if (password_verify($password, $user['password_hash'])) {
                 $_SESSION['user_id']   = $user['id'];
                 $_SESSION['user_name'] = $user['full_name'] ?: $user['username'];

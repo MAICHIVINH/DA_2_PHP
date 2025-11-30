@@ -1,5 +1,4 @@
 <?php
-// app/controllers/ReplacementController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -37,7 +36,6 @@ class ReplacementController
     {
         Auth::requireRole(['admin', 'technician']);
 
-        // Lấy tất cả phòng (trừ kho)
         $rooms = Room::getAllExceptWarehouse();
 
         // Lấy thiết bị trong kho (room_id = 6, status = active)
@@ -77,7 +75,6 @@ class ReplacementController
             'notes' => trim($_POST['notes'] ?? '')
         ];
 
-        // Validation
         if (!$data['room_id'] || !$data['old_device_id'] || !$data['new_device_id']) {
             $_SESSION['error'] = 'Vui lòng điền đầy đủ thông tin!';
             redirect('/replacements');

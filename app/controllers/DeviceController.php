@@ -1,5 +1,4 @@
 <?php
-// app/controllers/DeviceController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -53,7 +52,7 @@ class DeviceController
     {
         Auth::requireRole(['admin', 'technician']);
 
-        $id = $_GET['id'] ?? null;  // ← LẤY ID TỪ QUERY STRING
+        $id = $_GET['id'] ?? null;
         if (!$id) {
             $_SESSION['error'] = 'Thiếu ID thiết bị!';
             redirect('/devices');
@@ -80,14 +79,12 @@ class DeviceController
 
         $data = $_POST;
 
-        // === CHỈ upload ảnh mới NẾU có file được chọn ===
         if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-            // Có ảnh mới → upload lên Cloudinary
+
             $result = CloudinaryUploader::upload($_FILES['photo']);
             $data['photo_url']       = $result['secure_url'] ?? null;
             $data['cloudinary_id']   = $result['public_id'] ?? null;
         }
-        // Nếu KHÔNG có ảnh mới → giữ nguyên ảnh cũ → KHÔNG ghi đè photo_url & cloudinary_id
 
         Device::update($id, $data);
         $_SESSION['success'] = 'Cập nhật thiết bị thành công!';

@@ -1,5 +1,4 @@
 <?php
-// app/controllers/RoomController.php
 namespace App\Controllers;
 
 use App\Core\Auth;

@@ -168,7 +168,7 @@ ob_start(); ?>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
-                     Xóa
+                    Xóa
                 </a>
             </div>
         </div>

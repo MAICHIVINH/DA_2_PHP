@@ -1,5 +1,4 @@
 <?php
-// app/controllers/MaintenanceController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -20,7 +19,6 @@ class MaintenanceController
         $pagination = \App\Core\Pagination::create($total, $perPage, $page);
         $maintenances = Maintenance::paginate($search, $page, $perPage);
 
-        // Lấy danh sách thiết bị cho modal
         $devices = Device::all();
 
         view('maintenances/index', [

@@ -1,5 +1,5 @@
 <?php
-// app/controllers/UserController.php
+
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -42,7 +42,6 @@ class UserController
         $password  = $_POST['password'] ?? '';
         $role      = $_POST['role'] ?? 'student';
 
-        // Kiểm tra dữ liệu
         if (!$full_name || !$username || !$email || !$password || !$role) {
             $_SESSION['error'] = 'Vui lòng nhập đầy đủ thông tin!';
             redirect('/users/create');
@@ -51,7 +50,6 @@ class UserController
         // Mã hóa mật khẩu
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-        // Lưu vào database
         $db = \App\Core\Database::getInstance()->getConnection();
         $stmt = $db->prepare("INSERT INTO users (full_name, username, email, password_hash, role, is_active, created_at) VALUES (?, ?, ?, ?, ?, 1, NOW())");
         try {
@@ -120,13 +118,11 @@ class UserController
             redirect('/users');
         }
 
-        // Không cho xóa chính mình
         if ($id == $_SESSION['user_id']) {
             $_SESSION['error'] = 'Bạn không thể tự xóa chính mình!';
             redirect('/users');
         }
 
-        // Không cho xóa nếu chỉ còn 1 admin
         $db = \App\Core\Database::getInstance()->getConnection();
         $stmt = $db->prepare("SELECT COUNT(*) FROM users WHERE role = 'admin' AND is_active = 1");
         $stmt->execute();
@@ -227,7 +223,6 @@ class UserController
 
     public function changePassword()
     {
-        // Kiểm tra quyền: Admin có thể đổi mật khẩu bất kỳ ai, user thường chỉ đổi của mình
         $isAdmin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
         $currentUserId = $_SESSION['user_id'] ?? null;
         $targetUserId = $_POST['user_id'] ?? null;
@@ -237,7 +232,6 @@ class UserController
             redirect('/users');
         }
 
-        // Nếu không phải admin và đổi mật khẩu người khác
         if (!$isAdmin && $currentUserId != $targetUserId) {
             $_SESSION['error'] = 'Bạn không có quyền đổi mật khẩu người khác!';
             redirect('/users');
@@ -247,7 +241,6 @@ class UserController
         $newPassword = $_POST['new_password'] ?? '';
         $confirmPassword = $_POST['confirm_password'] ?? '';
 
-        // Validate
         if (empty($newPassword) || empty($confirmPassword)) {
             $_SESSION['error'] = 'Vui lòng nhập đầy đủ thông tin!';
             redirect('/users');
@@ -266,7 +259,6 @@ class UserController
         $db = \App\Core\Database::getInstance()->getConnection();
 
         try {
-            // Lấy thông tin user
             $stmt = $db->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
             $stmt->execute([$targetUserId]);
             $user = $stmt->fetch();
@@ -276,7 +268,6 @@ class UserController
                 redirect('/users');
             }
 
-            // Nếu không phải admin, phải xác thực mật khẩu hiện tại
             if (!$isAdmin) {
                 if (empty($currentPassword)) {
                     $_SESSION['error'] = 'Vui lòng nhập mật khẩu hiện tại!';
@@ -289,10 +280,8 @@ class UserController
                 }
             }
 
-            // Mã hóa mật khẩu mới
             $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
 
-            // Cập nhật mật khẩu
             $stmt = $db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
             $stmt->execute([$newPasswordHash, $targetUserId]);
 

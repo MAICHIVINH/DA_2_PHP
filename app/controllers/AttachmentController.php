@@ -1,5 +1,4 @@
 <?php
-// app/controllers/AttachmentController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -72,7 +71,6 @@ class AttachmentController
             $cloudinary->uploadApi()->destroy($file['public_id']);
         }
 
-        // XÓA TRONG DB
         $stmt = $db->prepare("DELETE FROM attachments WHERE id = ?");
         $stmt->execute([$id]);
 

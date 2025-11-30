@@ -1,5 +1,4 @@
 <?php
-// app/controllers/HomeController.php
 
 namespace App\Controllers;
 
@@ -83,25 +82,21 @@ class HomeController
     {
         Auth::requireRole(['admin', 'technician']);
 
-        // Xóa tất cả output buffer
         while (ob_get_level()) {
             ob_end_clean();
         }
 
-        // Bắt đầu output buffering mới
         ob_start();
 
         $role = $_SESSION['role'];
 
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
 
-        // =============== SHEET 1: THỐNG KÊ TỔNG QUAN ===============
         $sheet1 = $spreadsheet->getActiveSheet();
         $sheet1->setTitle('Thống kê tổng quan');
 
         $row = 1;
 
-        // Header chính
         $sheet1->setCellValue("A$row", 'BÁO CÁO THỐNG KÊ HỆ THỐNG');
         $sheet1->mergeCells("A$row:D$row");
         $sheet1->getStyle("A$row")->getFont()->setBold(true)->setSize(16);
@@ -114,7 +109,6 @@ class HomeController
         $sheet1->setCellValue("B" . ($row + 1), $_SESSION['user_name'] ?? 'Admin');
         $row += 3;
 
-        // Thống kê cơ bản
         if ($role === 'admin') {
             $sheet1->setCellValue("A$row", 'CHỈ SỐ TỔNG QUAN');
             $sheet1->getStyle("A$row")->getFont()->setBold(true)->setSize(14);
@@ -189,7 +183,6 @@ class HomeController
         $sheet1->getColumnDimension('A')->setWidth(30);
         $sheet1->getColumnDimension('B')->setWidth(20);
 
-        // =============== SHEET 2: DANH SÁCH THIẾT BỊ ===============
         $sheet2 = $spreadsheet->createSheet();
         $sheet2->setTitle('Danh sách thiết bị');
 
@@ -224,7 +217,6 @@ class HomeController
             $sheet2->getColumnDimension($col)->setAutoSize(true);
         }
 
-        // =============== SHEET 3: DANH SÁCH BÁO LỖI ===============
         if (in_array($role, ['admin', 'technician'])) {
             $sheet3 = $spreadsheet->createSheet();
             $sheet3->setTitle('Báo lỗi thiết bị');
@@ -260,15 +252,12 @@ class HomeController
             }
         }
 
-        // Filename và headers
         $filename = 'Bao_Cao_Dashboard_' . date('Ymd_His') . '.xlsx';
 
         ExcelLog::log('export', $filename, $_SESSION['user_id'], count($devices), count($devices), 0);
 
-        // Xóa output buffer trước khi gửi file
         if (ob_get_contents()) ob_end_clean();
 
-        // Set headers
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment;filename="' . $filename . '"');
         header('Cache-Control: max-age=0');

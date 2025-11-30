@@ -1,4 +1,5 @@
-<?php ob_start(); ?>
+<?php ob_start(); 
+?>
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="flex-grow-1" style="max-width: 350px;">
@@ -22,6 +23,7 @@
     <table class="table table-striped table-hover align-middle">
         <thead class="table-primary">
             <tr>
+                <th class="text-center">STT</th>
                 <th>Tên phòng</th>
                 <th>Vị trí</th>
                 <th>Sức chứa</th>
@@ -32,6 +34,7 @@
         <tbody>
             <?php foreach ($rooms as $r): ?>
                 <tr>
+                    <td class="text-center"><?= $r['id'] ?></td>
                     <td><strong><?= htmlspecialchars($r['name']) ?></strong></td>
                     <td><?= htmlspecialchars($r['location']) ?></td>
                     <td><?= $r['capacity'] ?> chỗ</td>

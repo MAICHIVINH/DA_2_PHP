@@ -121,7 +121,7 @@
             <form method="POST" action="<?= BASE_URL ?>/maintenances/store">
                 <div class="modal-header bg-info text-white">
                     <h5 class="modal-title">
-                         Lên lịch bảo trì thiết bị
+                        Lên lịch bảo trì thiết bị
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -161,7 +161,7 @@
 
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-info">
-                         Lên lịch
+                        Lên lịch
                     </button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 </div>
@@ -178,7 +178,7 @@
                 <input type="hidden" name="id" id="edit_id">
                 <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title">
-                         Sửa lịch bảo trì
+                        Sửa lịch bảo trì
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -266,7 +266,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                     <button type="submit" class="btn btn-danger">
-                         Xác nhận xóa
+                        Xác nhận xóa
                     </button>
                 </div>
             </form>

@@ -1,5 +1,4 @@
 <?php
-// app/controllers/BookingController.php
 
 namespace App\Controllers;
 
@@ -130,7 +129,6 @@ class BookingController
             $_SESSION['error'] = 'Không có quyền!';
             redirect('/bookings');
         }
-        // CẤM CẬP NHẬT NẾU ĐÃ APPROVED HOẶC REJECTED
         if (in_array($booking['status'], ['approved', 'rejected'])) {
             $_SESSION['error'] = 'Không thể sửa lịch đã được duyệt hoặc từ chối!';
             redirect('/bookings');
@@ -196,13 +194,11 @@ class BookingController
             redirect('/bookings');
         }
 
-        // Chỉ người đặt mới được hủy
         if ($booking['user_id'] != $_SESSION['user_id']) {
             $_SESSION['error'] = 'Bạn không có quyền hủy lịch đặt này!';
             redirect('/bookings');
         }
 
-        // Chỉ hủy được khi còn pending hoặc approved
         if (!in_array($booking['status'], ['pending'])) {
             $_SESSION['error'] = 'Không thể hủy lịch đặt này!';
             redirect('/bookings');

@@ -1,5 +1,4 @@
 <?php
-// app/controllers/ExcelLogController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -10,23 +9,12 @@ class ExcelLogController
 {
     public function index()
     {
-        // Chỉ admin mới xem được
         Auth::requireRole(['admin']);
-
-        // Lấy tham số phân trang
         $page = max(1, (int)($_GET['page'] ?? 1));
         $perPage = 6;
-
-        // Đếm tổng số bản ghi
         $total = ExcelLog::count();
-
-        // Tạo thông tin phân trang
         $pagination = \App\Core\Pagination::create($total, $perPage, $page);
-
-        // Lấy dữ liệu phân trang
         $logs = ExcelLog::paginate($page, $perPage);
-
-        // Lấy thống kê tổng quan
         $stats = ExcelLog::getStats();
 
         view('reports/index', compact('logs', 'stats', 'pagination'));

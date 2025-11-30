@@ -1,5 +1,4 @@
 <?php
-// app/controllers/DeviceTypeController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -12,7 +11,7 @@ class DeviceTypeController
         Auth::requireRole(['admin', 'technician']);
         $search = trim($_GET['search'] ?? '');
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = 3;
+        $perPage = 10;
 
         $total = DeviceType::count($search);
         $pagination = \App\Core\Pagination::create($total, $perPage, $page);
@@ -34,14 +33,12 @@ class DeviceTypeController
             'description' => trim($_POST['description'] ?? '')
         ];
 
-        // Validation
         if (empty($data['name'])) {
             $_SESSION['error'] = 'Vui lòng nhập tên loại thiết bị!';
             redirect('/device-types');
             return;
         }
 
-        // Kiểm tra trùng tên
         if (DeviceType::existsByName($data['name'])) {
             $_SESSION['error'] = 'Loại thiết bị này đã tồn tại!';
             redirect('/device-types');
@@ -84,7 +81,6 @@ class DeviceTypeController
             return;
         }
 
-        // Kiểm tra trùng tên (trừ chính nó)
         if (DeviceType::existsByName($data['name'], $id)) {
             $_SESSION['error'] = 'Loại thiết bị này đã tồn tại!';
             redirect('/device-types');
@@ -120,7 +116,6 @@ class DeviceTypeController
         $relatedData = DeviceType::getRelatedData($id);
 
         if ($relatedData['total'] > 0) {
-            // Có dữ liệu liên quan, yêu cầu xác nhận
             $_SESSION['confirm_delete'] = [
                 'id' => $id,
                 'type_name' => $deviceType['name'],
@@ -130,7 +125,6 @@ class DeviceTypeController
             return;
         }
 
-        // Không có dữ liệu liên quan, xóa trực tiếp
         DeviceType::delete($id);
         $_SESSION['success'] = 'Đã xóa loại thiết bị thành công!';
         redirect('/device-types');

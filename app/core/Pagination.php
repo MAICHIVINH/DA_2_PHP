@@ -1,5 +1,5 @@
 <?php
-// app/core/Pagination.php
+
 namespace App\Core;
 
 class Pagination
@@ -27,11 +27,9 @@ class Pagination
 
         $html = '<nav><ul class="pagination justify-content-center">';
 
-        // Previous
         $html .= '<li class="page-item ' . (!$pagination['has_prev'] ? 'disabled' : '') . '">';
         $html .= '<a class="page-link" href="' . $baseUrl . '?page=' . $pagination['prev_page'] . '">‹</a></li>';
 
-        // Pages
         for ($i = 1; $i <= $pagination['total_pages']; $i++) {
             if ($i == $pagination['current_page']) {
                 $html .= '<li class="page-item active"><span class="page-link">' . $i . '</span></li>';
@@ -40,7 +38,6 @@ class Pagination
             }
         }
 
-        // Next
         $html .= '<li class="page-item ' . (!$pagination['has_next'] ? 'disabled' : '') . '">';
         $html .= '<a class="page-link" href="' . $baseUrl . '?page=' . $pagination['next_page'] . '">›</a></li>';
 

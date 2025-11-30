@@ -1,30 +1,29 @@
 <?php ob_start(); ?>
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="flex-grow-1" style="max-width: 350px;">
-        <form class="d-flex" method="GET" action="<?= BASE_URL ?>/device-types">
-            <input type="hidden" name="page" value="1">
-            <input type="text" name="search" class="form-control me-2"
-                placeholder="Tìm kiếm..."
-                value="<?= htmlspecialchars($search ?? '') ?>">
-            <button class="btn btn-outline-primary" type="submit">
-                <i class="bi bi-search"></i>
-            </button>
-        </form>
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="flex-grow-1" style="max-width: 350px;">
+            <form class="d-flex" method="GET" action="<?= BASE_URL ?>/device-types">
+                <input type="hidden" name="page" value="1">
+                <input type="text" name="search" class="form-control me-2"
+                    placeholder="Tìm kiếm..."
+                    value="<?= htmlspecialchars($search ?? '') ?>">
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAdd">
+            <i class="bi bi-plus-circle"></i> Thêm loại thiết bị
+        </button>
     </div>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAdd">
-        <i class="bi bi-plus-circle"></i> Thêm loại thiết bị
-    </button>
-</div>
 
-<div class="card">
-    <div class="card-body">
-        <table class="table table-bordered table-hover align-middle">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
             <thead class="table-primary">
                 <tr>
                     <th style="width: 60px;" class="text-center">STT</th>
                     <th style="width: 250px;">Tên loại</th>
-                    <th>Mô tả</th>
+                    <!-- <th>Mô tả</th> -->
                     <th style="width: 150px;" class="text-center">Số thiết bị</th>
                     <th style="width: 150px;" class="text-center">Thao tác</th>
                 </tr>
@@ -47,31 +46,28 @@
                             <td>
                                 <strong><?= htmlspecialchars($dt['name']) ?></strong>
                             </td>
-                            <td>
+                            <!-- <td>
                                 <?php if (!empty($dt['description'])): ?>
                                     <small><?= nl2br(htmlspecialchars($dt['description'])) ?></small>
                                 <?php else: ?>
                                     <span class="text-muted">-</span>
                                 <?php endif; ?>
-                            </td>
+                            </td> -->
                             <td class="text-center">
                                 <span class="badge bg-info fs-6">
                                     <?= $dt['device_count'] ?> thiết bị
                                 </span>
                             </td>
-                            <!-- THAY TOÀN BỘ CỘT "Thao tác" BÊN DƯỚI ĐÂY -->
                             <td class="text-center py-3">
                                 <div class="d-flex justify-content-center gap-1">
-                                    <!-- NÚT SỬA - NHỎ GỌN -->
                                     <button class="btn btn-warning btn-sm shadow-sm d-flex align-items-center justify-content-center"
                                         data-bs-toggle="modal" data-bs-target="#modalEdit<?= $dt['id'] ?>"
                                         title="Sửa loại thiết bị">
                                         <i class="bi bi-pencil-fill" style="font-size: 0.85rem;"></i>
                                     </button>
 
-                                    <!-- NÚT XÓA - NHỎ GỌN -->
                                     <button class="btn btn-danger btn-sm shadow-sm d-flex align-items-center justify-content-center
-                <?= $dt['device_count'] > 0 ? 'disabled opacity-50' : '' ?>"
+                                        <?= $dt['device_count'] > 0 ? 'disabled opacity-50' : '' ?>"
                                         data-bs-toggle="modal" data-bs-target="#modalDelete<?= $dt['id'] ?>"
                                         title="<?= $dt['device_count'] > 0 ? 'Không thể xóa vì có thiết bị liên quan' : 'Xóa loại thiết bị' ?>"
                                         <?= $dt['device_count'] > 0 ? 'disabled' : '' ?>>

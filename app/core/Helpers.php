@@ -1,6 +1,4 @@
 <?php
-// app/core/Helpers.php
-
 if (!function_exists('redirect')) {
     function redirect($url)
     {

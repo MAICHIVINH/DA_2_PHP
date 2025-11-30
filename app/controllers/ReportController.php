@@ -1,5 +1,4 @@
 <?php
-// app/controllers/ReportController.php
 namespace App\Controllers;
 
 use App\Core\Auth;
@@ -32,14 +31,13 @@ class ReportController
 
         $success = 0;
         $errors = [];
-        $row_num = 2; // Bỏ qua header
+        $row_num = 2;
 
         foreach ($rows as $index => $row) {
-            if ($index == 0) continue; // Bỏ qua dòng header
+            if ($index == 0) continue;
             $row_num = $index + 2;
 
             try {
-                // Kiểm tra bắt buộc
                 if (empty(trim($row[0]))) {
                     $errors[] = "Dòng $row_num: Thiếu Mã tài sản (Asset Tag)";
                     continue;
@@ -68,7 +66,6 @@ class ReportController
         // Ghi log
         ExcelLog::log(
             'import',
-            // 'devices',
             $_FILES['excel_file']['name'],
             $_SESSION['user_id'],
             count($rows) - 1,
@@ -117,19 +114,16 @@ class ReportController
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Danh sách thiết bị');
 
-        // Header
         $headers = ['Mã tài sản', 'Serial', 'Model', 'Loại thiết bị', 'Phòng', 'Vị trí', 'Trạng thái', 'Ngày mua', 'Hết bảo hành', 'Ghi chú', 'Link ảnh'];
         foreach ($headers as $col => $header) {
             $sheet->setCellValueByColumnAndRow($col + 1, 1, $header);
         }
 
-        // Style header
         $headerStyle = $sheet->getStyle('A1:K1');
         $headerStyle->getFont()->setBold(true)->getColor()->setARGB('FFFFFFFF');
         $headerStyle->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
             ->getStartColor()->setARGB('FF4472C4');
 
-        // Data
         $row = 2;
         foreach ($devices as $d) {
             $sheet->setCellValue("A$row", $d['asset_tag']);
@@ -146,14 +140,12 @@ class ReportController
             $row++;
         }
 
-        // Tự động co giãn cột
         foreach (range('A', 'K') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
 
         $filename = 'Danh_Sach_Thiet_Bi_' . date('Ymd_His') . '.xlsx';
 
-        // Ghi log
         ExcelLog::log('export', $filename, $_SESSION['user_id'], count($devices), count($devices), 0);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -186,12 +178,12 @@ class ReportController
             $formats = [
                 'd/m/Y',
                 'd-m-Y',
-                'd.m.Y',     // Việt Nam
+                'd.m.Y',
                 'j/n/Y',
                 'j.n.Y',
                 'm/d/Y',
                 'm-d-Y',
-                'm.d.Y',     // Mỹ (tháng-ngày-năm)
+                'm.d.Y',
                 'Y-m-d',
                 'd/m/y'
             ];

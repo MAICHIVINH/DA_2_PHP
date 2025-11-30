@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Core;
 
 class CloudinaryUploader
@@ -34,7 +33,6 @@ class CloudinaryUploader
             'signature'     => $signature,
         ];
 
-        // Nếu là raw, thêm tham số này vào POST
         if ($resourceType === 'raw') {
             $postFields['resource_type'] = 'raw';
         }

@@ -1,5 +1,4 @@
 <?php
-// app/views/incidents/index.php
 ob_start(); ?>
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -78,7 +77,6 @@ ob_start(); ?>
         <?= \App\Core\Pagination::render($pagination, $url) ?>
     </div>
 </div>
-<!-- MODAL BÁO LỖI -->
 <div class="modal fade" id="modalReportIncident" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
@@ -90,7 +88,6 @@ ob_start(); ?>
 
                 <div class="modal-body">
                     <div class="row">
-                        <!-- Chọn thiết bị -->
                         <div class="col-md-6 mb-3">
                             <label>Chọn thiết bị <span class="text-danger">*</span></label>
                             <select name="device_id" class="form-control" required>
@@ -104,7 +101,6 @@ ob_start(); ?>
                             </select>
                         </div>
 
-                        <!-- Mức độ lỗi -->
                         <div class="col-md-6 mb-3">
                             <label>Mức độ lỗi <span class="text-danger">*</span></label>
                             <select name="severity" class="form-control" required>
@@ -115,14 +111,12 @@ ob_start(); ?>
                         </div>
                     </div>
 
-                    <!-- Tiêu đề -->
                     <div class="mb-3">
                         <label>Tiêu đề lỗi <span class="text-danger">*</span></label>
                         <input type="text" name="title" class="form-control"
                             placeholder="VD: Máy không lên nguồn" required>
                     </div>
 
-                    <!-- Mô tả -->
                     <div class="mb-3">
                         <label>Mô tả chi tiết lỗi</label>
                         <textarea name="description" class="form-control" rows="5"

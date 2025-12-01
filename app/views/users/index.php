@@ -109,7 +109,6 @@
     </div>
 </div>
 
-<!-- Modal Thêm Người Dùng -->
 <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -158,7 +157,6 @@
     </div>
 </div>
 
-<!-- Modal Sửa Người Dùng -->
 <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -212,7 +210,6 @@
     </div>
 </div>
 
-<!-- Modal Khóa Tài Khoản -->
 <div class="modal fade" id="lockUserModal" tabindex="-1" aria-labelledby="lockUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -242,7 +239,6 @@
     </div>
 </div>
 
-<!-- Modal Xóa Người Dùng -->
 <div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -272,7 +268,6 @@
     </div>
 </div>
 
-<!-- Modal Đổi Mật Khẩu -->
 <div class="modal fade" id="changePasswordModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

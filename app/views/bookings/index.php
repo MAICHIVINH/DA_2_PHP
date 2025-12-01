@@ -1,5 +1,4 @@
 <?php
-// app/views/bookings/index.php
 ob_start(); ?>
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -178,7 +177,6 @@ ob_start(); ?>
                                 </div>
                             <?php endif; ?>
 
-                            <!-- MODAL XÁC NHẬN HỦY -->
                             <div class="modal fade" id="modalCancel<?= $b['id'] ?>" tabindex="-1">
                                 <div class="modal-dialog modal-dialog-centered">
                                     <div class="modal-content">
@@ -209,7 +207,6 @@ ob_start(); ?>
                                 </div>
                             </div>
 
-                            <!-- MODAL XÁC NHẬN DUYỆT -->
                             <?php if (in_array($_SESSION['role'], ['admin']) && $b['status'] === 'pending'): ?>
                                 <div class="modal fade" id="modalApprove<?= $b['id'] ?>" tabindex="-1">
                                     <div class="modal-dialog modal-dialog-centered">
@@ -242,7 +239,6 @@ ob_start(); ?>
                                     </div>
                                 </div>
 
-                                <!-- MODAL XÁC NHẬN TỪ CHỐI -->
                                 <div class="modal fade" id="modalReject<?= $b['id'] ?>" tabindex="-1">
                                     <div class="modal-dialog modal-dialog-centered">
                                         <div class="modal-content">
@@ -275,7 +271,6 @@ ob_start(); ?>
                                 </div>
                             <?php endif; ?>
 
-                            <!-- MODAL XÁC NHẬN XÓA -->
                             <?php if ($b['user_id'] == $_SESSION['user_id'] || in_array($_SESSION['role'], ['admin'])): ?>
                                 <div class="modal fade" id="modalDelete<?= $b['id'] ?>" tabindex="-1">
                                     <div class="modal-dialog modal-dialog-centered">
@@ -328,7 +323,6 @@ ob_start(); ?>
     </div>
 </div>
 
-<!-- MODAL ĐẶT PHÒNG LAB -->
 <div class="modal fade" id="modalBooking" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">

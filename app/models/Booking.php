@@ -1,5 +1,4 @@
 <?php
-// app/models/Booking.php
 
 namespace App\Models;
 
@@ -22,7 +21,6 @@ class Booking
         $db = Database::getInstance()->getConnection();
 
         if (in_array($_SESSION['role'] ?? '', ['admin'])) {
-            // Admin thấy tất cả
             $sql = "SELECT COUNT(*) FROM bookings b
                     LEFT JOIN rooms r ON b.room_id = r.id
                     LEFT JOIN users u ON b.user_id = u.id
@@ -33,7 +31,6 @@ class Booking
             $like = "%$search%";
             $stmt->execute([$like, $like, $like]);
         } else {
-            // User khác chỉ thấy của mình
             $sql = "SELECT COUNT(*) FROM bookings b
                     LEFT JOIN rooms r ON b.room_id = r.id
                     LEFT JOIN users u ON b.user_id = u.id
@@ -49,7 +46,6 @@ class Booking
         return (int)$stmt->fetchColumn();
     }
 
-    // ✅ THÊM METHOD PAGINATE
     public static function paginateForCurrentUser($search = '', $page = 1, $perPage = 5)
     {
         $db = Database::getInstance()->getConnection();

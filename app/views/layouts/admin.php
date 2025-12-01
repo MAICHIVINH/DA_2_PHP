@@ -5,25 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản Lý Phòng Lab</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
-
     <style>
         :root {
             --primary: #2563eb;
-            /* Xanh dương đậm - chủ đạo */
             --primary-light: #60a5fa;
             --primary-dark: #1d4ed8;
             --success: #10b981;
-            /* Xanh lá tươi */
             --success-light: #34d399;
             --warning: #f59e0b;
             --danger: #ef4444;
@@ -33,12 +24,10 @@
             --gray-700: #334155;
             --gray-900: #0f172a;
             --sidebar-bg: #dcdfe9ff;
-            /* Đen xám đậm - sang trọng */
             --sidebar-active: #2563eb;
             --border-radius: 14px;
         }
 
-        /* ===== BODY ===== */
         body {
             background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
             font-family: 'Inter', 'Segoe UI', sans-serif;
@@ -46,7 +35,6 @@
             min-height: 100vh;
         }
 
-        /* ===== SIDEBAR ===== */
         .sidebar {
             width: 270px;
             height: 100vh;
@@ -108,7 +96,6 @@
             margin: 24px 20px;
         }
 
-        /* ===== CONTENT ===== */
         .content-wrapper {
             margin-left: 270px;
             min-height: 100vh;
@@ -124,7 +111,6 @@
             border: 1px solid #e0e7ff;
         }
 
-        /* ===== CARDS DASHBOARD ===== */
         .card {
             border: none;
             border-radius: var(--border-radius);
@@ -253,7 +239,6 @@
         </a>
     </div>
 
-    <!-- CONTENT -->
     <div class="content-wrapper">
         <div class="content-box">
             <?= $content ?? '' ?>

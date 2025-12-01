@@ -1,7 +1,6 @@
 <?php ob_start(); ?>
 
 <div class="container-fluid py-4 px-3 px-md-5">
-    <!-- HEADER + TRẠNG THÁI -->
     <div class="d-flex align-items-center justify-content-between mb-2">
         <div class="d-flex align-items-center">
             <a href="<?= BASE_URL ?>/incidents" class="btn btn-outline-secondary rounded-pill me-4 shadow-sm">
@@ -20,7 +19,6 @@
             </div>
         </div>
 
-        <!-- TRẠNG THÁI LỚN -->
         <?php
         $status = match ($incident['status']) {
             'new' => ['label' => 'MỚI', 'bg' => 'danger'],
@@ -34,7 +32,6 @@
         </div>
     </div>
 
-    <!-- TOÀN BỘ THÔNG TIN TRONG 1 CARD DUY NHẤT -->
     <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
         <div class="card-header bg-gradient-primary text-white py-4">
             <h4 class="mb-0 fw-bold">
@@ -43,7 +40,6 @@
         </div>
 
         <div class="card-body p-0">
-            <!-- SECTION 1: NỘI DUNG LỖI -->
             <div class="bg-light-subtle p-4 border-bottom">
                 <div class="row align-items-start">
                     <div class="col-lg-8">
@@ -63,7 +59,6 @@
                         </div>
                     </div>
 
-                    <!-- NGƯỜI BÁO + KỸ THUẬT VIÊN (bên phải trên mobile sẽ xuống dưới) -->
                     <div class="col-lg-4 mt-4 mt-lg-0">
                         <div class="text-center text-lg-start">
                             <small class="text-muted d-block mb-3"><i class="bi bi-person-badge-fill"></i> Người báo lỗi</small>
@@ -100,7 +95,6 @@
                 </div>
             </div>
 
-            <!-- SECTION 2: THÔNG TIN THIẾT BỊ -->
             <div class="p-4 border-bottom bg-white">
                 <h5 class="fw-bold text-info mb-4"> Thiết bị gặp lỗi</h5>
                 <div class="row g-4">
@@ -143,7 +137,6 @@
                 </div>
             </div>
 
-            <!-- SECTION 3: HÀNH ĐỘNG NHANH (nằm dưới cùng) -->
             <div class="bg-light-subtle p-4 text-center text-lg-start">
                 <h5 class="fw-bold mb-4"></i> Hành động nhanh</h5>
                 <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
@@ -173,7 +166,6 @@
     </div>
 </div>
 
-<!-- CSS RIÊNG – CHỈ 1 CARD DUY NHẤT -->
 <style>
     .bg-gradient-primary {
         background: linear-gradient(135deg, #2563eb, #3b82f6) !important;

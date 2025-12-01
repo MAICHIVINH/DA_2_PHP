@@ -1,5 +1,4 @@
 <?php
-// app/views/auth/login.php
 $title = "Đăng nhập hệ thống";
 ob_start();
 ?>

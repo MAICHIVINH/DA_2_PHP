@@ -1,5 +1,4 @@
 <?php
-// app/views/dashboard/index.php
 ob_start();
 ?>
 
@@ -133,7 +132,6 @@ ob_start();
 
 <div class="container-fluid">
 
-    <!-- HEADER -->
     <div class="mb-4 d-flex justify-content-between align-items-center">
         <div>
             <h1 class="dashboard-title">
@@ -144,7 +142,6 @@ ob_start();
             </p>
         </div>
 
-        <!-- Nút Export Excel cho Admin và Technician -->
         <?php if (in_array($role, ['admin', 'technician'])): ?>
             <div>
                 <a href="<?= BASE_URL ?>/dashboard/export" class="btn btn-success">
@@ -154,14 +151,11 @@ ob_start();
         <?php endif; ?>
     </div>
 
-    <!-- ==================== ADMIN ====================== -->
     <?php if ($role === 'admin'): ?>
 
-        <!-- PHẦN 1: THỐNG KÊ TỔNG QUAN -->
         <div class="section-title"><i class="fas fa-tachometer-alt"></i> Thống kê tổng quan</div>
 
         <div class="row g-4">
-            <!-- Tổng phòng -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#4e73df">
                     <div class="d-flex align-items-center">
@@ -176,7 +170,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Thiết bị -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#1cc88a">
                     <div class="d-flex align-items-center">
@@ -191,7 +184,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Lượt đặt -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#36b9cc">
                     <div class="d-flex align-items-center">
@@ -222,7 +214,6 @@ ob_start();
 
         </div>
 
-        <!-- BIỂU ĐỒ ADMIN -->
         <div class="section-title mt-4">
             <i class="fas fa-chart-pie"></i> Biểu đồ phân tích
         </div>
@@ -244,12 +235,10 @@ ob_start();
     <?php endif; ?>
 
 
-    <!-- ===================== LECTURER ====================== -->
     <?php if ($role === 'lecturer'): ?>
         <div class="section-title"><i class="fas fa-chart-pie"></i> Tổng quan của giảng viên</div>
 
         <div class="row g-4">
-            <!-- Tổng phòng -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#4e73df">
                     <div class="d-flex align-items-center">
@@ -264,7 +253,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Thiết bị -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#1cc88a">
                     <div class="d-flex align-items-center">
@@ -279,7 +267,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Lượt đặt -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#36b9cc">
                     <div class="d-flex align-items-center">
@@ -310,7 +297,6 @@ ob_start();
 
         </div>
 
-        <!-- BIỂU ĐỒ LECTURER -->
         <div class="section-title mt-4">
             <i class="fas fa-chart-pie"></i> Biểu đồ thống kê
         </div>
@@ -325,12 +311,10 @@ ob_start();
     <?php endif; ?>
 
 
-    <!-- ===================== STUDENT ====================== -->
     <?php if ($role === 'student'): ?>
         <div class="section-title"><i class="fas fa-user"></i> Lượt đặt của bạn</div>
 
         <div class="row g-4">
-            <!-- Tổng phòng -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#4e73df">
                     <div class="d-flex align-items-center">
@@ -345,7 +329,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Thiết bị -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#1cc88a">
                     <div class="d-flex align-items-center">
@@ -360,7 +343,6 @@ ob_start();
                 </div>
             </div>
 
-            <!-- Lượt đặt -->
             <div class="col-xl-3 col-md-6">
                 <div class="stat-card-new" style="--border-color:#36b9cc">
                     <div class="d-flex align-items-center">
@@ -391,7 +373,6 @@ ob_start();
 
         </div>
 
-        <!-- BIỂU ĐỒ STUDENT -->
         <div class="section-title mt-4">
             <i class="fas fa-chart-pie"></i> Thống kê của tôi
         </div>
@@ -406,7 +387,6 @@ ob_start();
     <?php endif; ?>
 
 
-    <!-- ===================== TECHNICIAN ====================== -->
     <?php if ($role === 'technician'): ?>
         <div class="section-title"><i class="fas fa-tools"></i> Công việc kỹ thuật viên</div>
 
@@ -468,7 +448,6 @@ ob_start();
             </div>
         </div>
 
-        <!-- BIỂU ĐỒ TECHNICIAN -->
         <div class="section-title mt-4">
             <i class="fas fa-chart-bar"></i> Biểu đồ phân tích
         </div>
@@ -489,16 +468,13 @@ ob_start();
     <?php endif; ?>
 </div>
 
-<!-- Chart.js Library -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <script>
-    // Cấu hình chung cho biểu đồ
     Chart.defaults.font.family = "'Inter', sans-serif";
     Chart.defaults.font.size = 13;
 
     <?php if ($role === 'admin'): ?>
-        // Biểu đồ trạng thái đặt phòng (Admin)
         const bookingCtx = document.getElementById('bookingStatusChart');
         if (bookingCtx) {
             new Chart(bookingCtx, {
@@ -528,7 +504,6 @@ ob_start();
             });
         }
 
-        // Biểu đồ trạng thái báo lỗi (Admin)
         const incidentCtx = document.getElementById('incidentStatusChart');
         if (incidentCtx) {
             new Chart(incidentCtx, {
@@ -564,7 +539,6 @@ ob_start();
     <?php endif; ?>
 
     <?php if ($role === 'lecturer'): ?>
-        // Biểu đồ cho Lecturer (giống Student vì có quyền giống nhau)
         const lecturerCtx = document.getElementById('lecturerBookingChart');
         if (lecturerCtx) {
             const lecturerRejected = <?= $rejectedBookings ?>;
@@ -616,7 +590,6 @@ ob_start();
     <?php endif; ?>
 
     <?php if ($role === 'student'): ?>
-        // Biểu đồ cho Student - Hiển thị tất cả trạng thái bao gồm cả rejected
         const studentCtx = document.getElementById('studentBookingChart');
         if (studentCtx) {
             const myRejected = <?= $myBookings - $myPending - $myApproved ?>;
@@ -668,7 +641,6 @@ ob_start();
     <?php endif; ?>
 
     <?php if ($role === 'technician'): ?>
-        // Biểu đồ trạng thái báo lỗi (Technician)
         const techIncidentCtx = document.getElementById('techIncidentChart');
         if (techIncidentCtx) {
             new Chart(techIncidentCtx, {
@@ -698,7 +670,6 @@ ob_start();
             });
         }
 
-        // Biểu đồ công việc của technician
         const techWorkCtx = document.getElementById('techWorkChart');
         if (techWorkCtx) {
             new Chart(techWorkCtx, {

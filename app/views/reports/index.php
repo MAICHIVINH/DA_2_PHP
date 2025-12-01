@@ -12,7 +12,6 @@
     </div>
 </div>
 
-<!-- Thống kê tổng quan -->
 <div class="row mb-4">
     <div class="col-md-3">
         <div class="card card-primary text-white">

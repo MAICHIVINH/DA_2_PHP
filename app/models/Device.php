@@ -1,5 +1,4 @@
 <?php
-// app/models/Device.php
 
 namespace App\Models;
 
@@ -66,7 +65,6 @@ class Device
 
         if (!$device) return null;
 
-        // Xử lý null
         $device['type_name'] = $device['type_name'] ?? 'Không xác định';
         $device['room_name'] = $device['room_name'] ?? 'Chưa gắn phòng';
         $device['assigned_slot'] = $device['assigned_slot'] ?? 'Chưa xác định';
@@ -78,10 +76,8 @@ class Device
     {
         $db = Database::getInstance()->getConnection();
 
-        // Lấy thiết bị cũ để biết ảnh cũ là gì
         $old = self::find($id);
 
-        // Chuẩn bị các field sẽ update
         $fields = [
             'asset_tag'       => $data['asset_tag'] ?? null,
             'serial_number'   => $data['serial_number'] ?? null,
@@ -105,7 +101,6 @@ class Device
             $fields['cloudinary_id'] = $old['cloudinary_id'];
         }
 
-        // Tạo câu SQL động
         $setParts = [];
         $values = [];
         foreach ($fields as $key => $value) {
@@ -126,7 +121,6 @@ class Device
         try {
             $db->beginTransaction();
 
-            // Đếm số replacement liên quan để thông báo cho người dùng
             $stmt = $db->prepare("
             SELECT COUNT(*) FROM replacements 
             WHERE old_device_id = ? OR new_device_id = ?
@@ -134,7 +128,6 @@ class Device
             $stmt->execute([$id, $id]);
             $replacementCount = $stmt->fetchColumn();
 
-            // Đếm incidents và maintenances để thông báo đầy đủ
             $stmt = $db->prepare("SELECT COUNT(*) FROM incidents WHERE device_id = ?");
             $stmt->execute([$id]);
             $incidentCount = $stmt->fetchColumn();

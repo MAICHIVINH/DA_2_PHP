@@ -1,7 +1,6 @@
 <?php ob_start(); ?>
 <div class="container-fluid px-3 px-md-4">
 
-    <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0">
             Chi tiết thiết bị: <?= htmlspecialchars($device['asset_tag']) ?>
@@ -12,7 +11,6 @@
     </div>
 
     <div class="row g-4">
-        <!-- ẢNH THIẾT BỊ -->
         <div class="col-lg-5">
             <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
                 <?php if ($device['photo_url']): ?>
@@ -25,7 +23,6 @@
                     </div>
                 <?php endif; ?>
             </div>
-            <!-- FILE ĐÍNH KÈM -->
             <div class="mt-5">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h4 class="fw-semibold"><i class="bi bi-paperclip me-2"></i>File đính kèm</h4>
@@ -85,7 +82,6 @@
             </div>
         </div>
 
-        <!-- THÔNG TIN THIẾT BỊ -->
         <div class="col-lg-7">
             <div class="card shadow-sm border-0 rounded-4">
                 <div class="card-header bg-primary text-white py-3 rounded-top-4">
@@ -176,7 +172,6 @@
         </div>
     </div>
 
-    <!-- MODAL UPLOAD -->
     <?php if (in_array($_SESSION['role'], ['admin', 'technician'])): ?>
         <div class="modal fade" id="uploadModal" tabindex="-1">
             <div class="modal-dialog">

@@ -1,5 +1,4 @@
 <?php
-// app/views/devices/create.php
 ob_start(); ?>
 
 <h2 class="mb-4 fw-bold text-primary">Thêm thiết bị mới</h2>
@@ -38,7 +37,6 @@ ob_start(); ?>
                     </select>
                 </div>
 
-                <!-- Phòng (không required) -->
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">
                         Phòng

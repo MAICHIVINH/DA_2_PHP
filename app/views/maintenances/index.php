@@ -60,13 +60,11 @@
                             <td class="text-center">
                                 <div class="btn-group gap-1" role="group">
                                     <?php if ($m['status'] == 'planned'): ?>
-                                        <!-- Bắt đầu -->
                                         <a href="<?= BASE_URL ?>/maintenances/start?id=<?= $m['id'] ?>"
                                             class="btn btn-sm btn-info"
                                             title="Bắt đầu bảo trì">
                                             <i class="bi bi-play-circle"></i>
                                         </a>
-                                        <!-- Sửa -->
                                         <button class="btn btn-sm btn-warning"
                                             onclick="openEditModal(<?= htmlspecialchars(json_encode($m)) ?>)"
                                             title="Sửa">
@@ -75,13 +73,11 @@
                                     <?php endif; ?>
 
                                     <?php if ($m['status'] == 'in_progress'): ?>
-                                        <!-- Hoàn thành -->
                                         <a href="<?= BASE_URL ?>/maintenances/complete?id=<?= $m['id'] ?>"
                                             class="btn btn-sm btn-success"
                                             title="Hoàn thành">
                                             <i class="bi bi-check-circle"></i>
                                         </a>
-                                        <!-- Sửa -->
                                         <button class="btn btn-sm btn-primary"
                                             onclick="openEditModal(<?= htmlspecialchars(json_encode($m)) ?>)"
                                             title="Sửa">
@@ -89,7 +85,6 @@
                                         </button>
                                     <?php endif; ?>
 
-                                    <!-- Nút XÓA - Luôn hiển thị cho mọi trạng thái -->
                                     <button class="btn btn-sm btn-danger"
                                         onclick="openDeleteModal(<?= $m['id'] ?>, '<?= htmlspecialchars($m['asset_tag']) ?>', '<?= $m['status'] ?>')"
                                         title="Xóa lịch bảo trì">
@@ -114,7 +109,6 @@
     </div>
 </div>
 
-<!-- MODAL THÊM MỚI -->
 <div class="modal fade" id="modalCreateMaintenance" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -170,7 +164,6 @@
     </div>
 </div>
 
-<!-- MODAL SỬA -->
 <div class="modal fade" id="modalEditMaintenance" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -226,7 +219,6 @@
     </div>
 </div>
 
-<!-- MODAL XÓA -->
 <div class="modal fade" id="modalDeleteMaintenance" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -275,7 +267,6 @@
 </div>
 
 <script>
-    // Mở modal sửa
     function openEditModal(maintenance) {
         document.getElementById('edit_id').value = maintenance.id;
         document.getElementById('edit_device_id').value = maintenance.device_id;
@@ -287,12 +278,9 @@
         modal.show();
     }
 
-    // Mở modal xóa với thông tin trạng thái
     function openDeleteModal(id, assetTag, status) {
         document.getElementById('delete_id').value = id;
         document.getElementById('delete_asset_tag').textContent = assetTag;
-
-        // Hiển thị trạng thái bằng tiếng Việt
         let statusText = '';
         let warningText = '';
 

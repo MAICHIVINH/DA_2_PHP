@@ -1,5 +1,4 @@
 <?php
-// app/models/Room.php
 namespace App\Models;
 
 use App\Core\Database;
@@ -66,31 +65,25 @@ class Room
             $stmt->execute([$id]);
             $incidentCount = $stmt->rowCount();
 
-            // 2. Xóa maintenances liên quan đến devices trong phòng
             $stmt = $db->prepare("DELETE FROM maintenances WHERE device_id IN (SELECT id FROM devices WHERE room_id = ?)");
             $stmt->execute([$id]);
             $maintenanceCount = $stmt->rowCount();
 
-            // 3. Xóa replacements liên quan đến devices trong phòng
             $stmt = $db->prepare("DELETE FROM replacements WHERE old_device_id IN (SELECT id FROM devices WHERE room_id = ?) OR new_device_id IN (SELECT id FROM devices WHERE room_id = ?)");
             $stmt->execute([$id, $id]);
             $replacementCount = $stmt->rowCount();
 
-            // 4. Xóa tất cả devices trong phòng
             $stmt = $db->prepare("DELETE FROM devices WHERE room_id = ?");
             $stmt->execute([$id]);
 
-            // 5. Xóa tất cả bookings của phòng
             $stmt = $db->prepare("DELETE FROM bookings WHERE room_id = ?");
             $stmt->execute([$id]);
 
-            // 6. Cuối cùng xóa phòng
             $stmt = $db->prepare("DELETE FROM rooms WHERE id = ?");
             $stmt->execute([$id]);
 
             $db->commit();
 
-            // Tạo thông báo chi tiết
             $msg = "Xóa phòng thành công!";
             $_SESSION['success'] = $msg;
         } catch (\Exception $e) {

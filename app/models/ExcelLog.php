@@ -1,5 +1,4 @@
 <?php
-// app/models/ExcelLog.php
 namespace App\Models;
 
 use App\Core\Database;

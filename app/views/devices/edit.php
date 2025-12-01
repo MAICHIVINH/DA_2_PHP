@@ -34,7 +34,6 @@
                     </select>
                 </div>
 
-                <!-- SỬA LẠI: TÊN FIELD PHẢI LÀ room_id -->
                 <div class="col-md-6 mb-3">
                     <label>Phòng</label>
                     <select name="room_id" class="form-control">
@@ -56,7 +55,6 @@
                     <small class="text-muted">Mô tả vị trí cụ thể trong phòng</small>
                 </div>
 
-                <!-- THÊM MỚI: TRẠNG THÁI THIẾT BỊ -->
                 <div class="col-md-6 mb-3">
                     <label>Trạng thái thiết bị</label>
                     <select name="device_status" class="form-control" required>
@@ -77,7 +75,6 @@
                     <?php endif; ?>
                     <input type="file" name="photo" class="form-control" accept="image/*">
                 </div>
-                <!-- THÊM VÀO CẢ 2 FILE create.php và edit.php -->
                 <div class="col-md-6 mb-3">
                     <label>Ngày mua</label>
                     <input type="date" name="purchase_date" class="form-control"

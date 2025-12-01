@@ -70,7 +70,6 @@
     </div>
 </div>
 
-<!-- Modal Thêm Phòng -->
 <div class="modal fade" id="addRoomModal" tabindex="-1" aria-labelledby="addRoomModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -109,7 +108,6 @@
     </div>
 </div>
 
-<!-- Modal Sửa Phòng -->
 <div class="modal fade" id="editRoomModal" tabindex="-1" aria-labelledby="editRoomModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -149,7 +147,6 @@
     </div>
 </div>
 
-<!-- Modal Xóa Phòng -->
 <div class="modal fade" id="deleteRoomModal" tabindex="-1" aria-labelledby="deleteRoomModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

@@ -1,5 +1,4 @@
 <?php
-// app/models/Replacement.php
 namespace App\Models;
 
 use App\Core\Database;
@@ -51,7 +50,6 @@ class Replacement
         return (int)$stmt->fetchColumn();
     }
 
-    // ✅ THÊM METHOD PAGINATE
     public static function paginate($search = '', $page = 1, $perPage = 3)
     {
         $db = Database::getInstance()->getConnection();
@@ -87,7 +85,6 @@ class Replacement
     {
         $db = Database::getInstance()->getConnection();
 
-        // Lấy thông tin thiết bị cũ
         $stmt = $db->prepare("SELECT room_id, assigned_slot FROM devices WHERE id = ?");
         $stmt->execute([$data['old_device_id']]);
         $old = $stmt->fetch();
@@ -97,7 +94,6 @@ class Replacement
             return;
         }
 
-        // Kiểm tra thiết bị mới có nằm trong kho không
         $stmt = $db->prepare("SELECT room_id, device_status FROM devices WHERE id = ?");
         $stmt->execute([$data['new_device_id']]);
         $new = $stmt->fetch();
@@ -114,7 +110,6 @@ class Replacement
 
         $db->beginTransaction();
         try {
-            // 1. Ghi lịch sử thay thế
             $sql = "INSERT INTO replacements (old_device_id, new_device_id, replaced_by, reason, notes, replaced_at, room_id)
                     VALUES (?, ?, ?, ?, ?, CURDATE(), ?)";
             $db->prepare($sql)->execute([
@@ -126,7 +121,6 @@ class Replacement
                 $data['room_id']
             ]);
 
-            // 2. Thiết bị cũ → về Kho + trạng thái maintenance
             $db->prepare("UPDATE devices SET 
                          room_id = 6, 
                          assigned_slot = NULL, 
@@ -134,7 +128,6 @@ class Replacement
                          WHERE id = ?")
                 ->execute([$data['old_device_id']]);
 
-            // 3. Thiết bị mới → gắn vào phòng + vị trí của thiết bị cũ
             $db->prepare("UPDATE devices SET 
                          room_id = ?, 
                          assigned_slot = ?, 

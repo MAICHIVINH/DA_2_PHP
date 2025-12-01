@@ -41,7 +41,6 @@
                     </tr>
                 <?php else: ?>
                     <?php
-                    // ✅ TÍNH STT ĐÚNG THEO TRANG
                     $no = ($pagination['current_page'] - 1) * $pagination['per_page'] + 1;
                     foreach ($replacements as $r):
                     ?>
@@ -75,7 +74,7 @@
                                 <?php if (!empty($r['notes'])): ?>
                                     <small><?= htmlspecialchars($r['notes']) ?></small>
                                 <?php else: ?>
-                                    <span class="text-muted">-</span>
+                                    <span class="text-muted">Không có ghi chú</span>
                                 <?php endif; ?>
                             </td>
                             <td class="text-center">
@@ -102,7 +101,6 @@
     </div>
 </div>
 
-<!-- Modal Thay Thế Thiết Bị -->
 <div class="modal fade" id="replacementModal" tabindex="-1" aria-labelledby="replacementModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -114,7 +112,6 @@
             </div>
             <div class="modal-body">
                 <form method="POST" action="<?= BASE_URL ?>/replacements/store" id="replacementForm">
-                    <!-- Bước 1: Chọn phòng -->
                     <div class="card mb-3">
                         <div class="card-header bg-primary text-white">
                             <strong>Bước 1:</strong> Chọn phòng cần thay thế thiết bị
@@ -135,7 +132,6 @@
                         </div>
                     </div>
 
-                    <!-- Bước 2: Chọn thiết bị cũ -->
                     <div class="card mb-3" id="oldDeviceSection" style="display: none;">
                         <div class="card-header bg-warning">
                             <strong>Bước 2:</strong> Chọn thiết bị cần thay thế
@@ -156,7 +152,6 @@
                         </div>
                     </div>
 
-                    <!-- Bước 3: Chọn thiết bị mới từ kho -->
                     <div class="card mb-3" id="newDeviceSection" style="display: none;">
                         <div class="card-header bg-success text-white">
                             <strong>Bước 3:</strong> Chọn thiết bị mới từ kho
@@ -180,7 +175,6 @@
                         </div>
                     </div>
 
-                    <!-- Bước 4: Thông tin thay thế -->
                     <div class="card mb-3" id="reasonSection" style="display: none;">
                         <div class="card-header bg-info text-white">
                             <strong>Bước 4:</strong> Thông tin thay thế
@@ -225,7 +219,6 @@
         const oldDeviceInfo = document.getElementById('oldDeviceInfo');
         const oldDeviceDetails = document.getElementById('oldDeviceDetails');
 
-        // Reset form khi đóng modal
         modal.addEventListener('hidden.bs.modal', function() {
             document.getElementById('replacementForm').reset();
             oldDeviceSection.style.display = 'none';
@@ -236,7 +229,6 @@
             oldDeviceSelect.innerHTML = '<option value="">-- Chọn thiết bị cần thay thế --</option>';
         });
 
-        // Khi chọn phòng
         roomSelect.addEventListener('change', function() {
             const roomId = this.value;
 
@@ -248,7 +240,6 @@
                 return;
             }
 
-            // Gọi API lấy danh sách thiết bị trong phòng
             fetch('<?= BASE_URL ?>/replacements/get-devices?room_id=' + roomId)
                 .then(response => response.json())
                 .then(devices => {
@@ -278,7 +269,6 @@
                 });
         });
 
-        // Khi chọn thiết bị cũ
         oldDeviceSelect.addEventListener('change', function() {
             if (!this.value) {
                 newDeviceSection.style.display = 'none';
@@ -291,7 +281,6 @@
             const selectedOption = this.options[this.selectedIndex];
             const deviceInfo = JSON.parse(selectedOption.dataset.info);
 
-            // Hiển thị thông tin thiết bị cũ
             oldDeviceDetails.innerHTML = `
                 <ul class="mb-0">
                     <li><strong>Mã tài sản:</strong> ${deviceInfo.asset_tag}</li>
@@ -307,7 +296,6 @@
             submitBtn.style.display = 'none';
         });
 
-        // Khi chọn thiết bị mới
         newDeviceSelect.addEventListener('change', function() {
             if (!this.value) {
                 reasonSection.style.display = 'none';
@@ -319,7 +307,6 @@
             submitBtn.style.display = 'inline-block';
         });
 
-        // Validation trước khi submit
         document.getElementById('replacementForm').addEventListener('submit', function(e) {
             const oldDevice = oldDeviceSelect.value;
             const newDevice = newDeviceSelect.value;
@@ -331,7 +318,6 @@
             }
         });
 
-        // Khởi tạo Bootstrap tooltips
         var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
         tooltipTriggerList.map(function(tooltipTriggerEl) {
             return new bootstrap.Tooltip(tooltipTriggerEl);

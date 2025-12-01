@@ -14,7 +14,7 @@ class ReplacementController
 
         $search = trim($_GET['search'] ?? '');
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = 3;
+        $perPage = 5;
 
         $total = Replacement::count($search);
         $pagination = \App\Core\Pagination::create($total, $perPage, $page);

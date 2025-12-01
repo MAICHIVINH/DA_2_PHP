@@ -1,5 +1,4 @@
 <?php
-// app/views/devices/index.php
 ob_start(); ?>
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -50,7 +49,6 @@ ob_start(); ?>
             <tbody>
                 <?php foreach ($devices as $d): ?>
                     <tr>
-                        <!-- ẢNH -->
                         <td style="width:100px;">
                             <?php if (!empty($d['photo_url'])): ?>
                                 <img src="<?= $d['photo_url'] ?>" class="img-thumbnail" style="width:80px; height:80px; object-fit:cover;">
@@ -61,23 +59,18 @@ ob_start(); ?>
                             <?php endif; ?>
                         </td>
 
-                        <!-- MÃ TÀI SẢN -->
                         <td class="fw-bold text-primary">
                             <?= htmlspecialchars($d['asset_tag']) ?>
                         </td>
 
-                        <!-- MODEL -->
                         <td><?= htmlspecialchars($d['model'] ?? '-') ?></td>
 
-                        <!-- LOẠI -->
                         <td><?= htmlspecialchars($d['type_name'] ?? '-') ?></td>
 
-                        <!-- PHÒNG -->
                         <td>
                             <?= htmlspecialchars($d['room_name'] ?? 'Chưa gắn') ?>
                         </td>
 
-                        <!-- TRẠNG THÁI -->
                         <td>
                             <?php if ($d['device_status'] === "active"): ?>
                                 <span class="badge bg-success">Active</span>
@@ -90,21 +83,18 @@ ob_start(); ?>
                             <?php endif; ?>
                         </td>
 
-                        <!-- NGÀY MUA -->
                         <td>
                             <?= $d['purchase_date']
                                 ? date('d/m/Y', strtotime($d['purchase_date']))
                                 : '-' ?>
                         </td>
 
-                        <!-- HẾT BẢO HÀNH -->
                         <td>
                             <?= $d['warranty_end']
                                 ? date('d/m/Y', strtotime($d['warranty_end']))
                                 : '-' ?>
                         </td>
 
-                        <!-- HÀNH ĐỘNG -->
                         <td>
                             <div class="btn-group gap-1">
                                 <a href="<?= BASE_URL ?>/devices/show/<?= $d['id'] ?>"
